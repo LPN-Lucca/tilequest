@@ -1,0 +1,72 @@
+package com.tilequest.data;
+
+import com.badlogic.gdx.maps.MapLayer;
+import com.badlogic.gdx.maps.MapObject;
+import com.badlogic.gdx.maps.MapProperties;
+import com.badlogic.gdx.maps.tiled.TiledMap;
+import com.badlogic.gdx.maps.tiled.TmxMapLoader;
+import com.tilequest.world.GameMap;
+
+import java.util.HashMap;
+import java.util.Map;
+
+/** Charge les cartes Tiled du dossier assets/maps. C'est la seule classe qui lit Tiled. */
+public class MapLoader {
+
+    private final TmxMapLoader tmxLoader = new TmxMapLoader();
+
+    // Cartes déjà chargées, pour ne lire chaque fichier qu'une fois
+    private final Map<String, TiledMap> tiledMaps = new HashMap<>();
+    private final Map<String, GameMap> maps = new HashMap<>();
+
+    /** Renvoie la carte demandée, en la lisant au premier appel (fichier maps/id.tmx). */
+    public GameMap load(String mapId) {
+        GameMap map = maps.get(mapId);
+        if (map == null) {
+            TiledMap tiledMap = tmxLoader.load("maps/" + mapId + ".tmx");
+            tiledMaps.put(mapId, tiledMap);
+            map = buildMap(mapId, tiledMap);
+            maps.put(mapId, map);
+        }
+        return map;
+    }
+
+    /** Renvoie la carte Tiled déjà chargée, pour que la vue la dessine. */
+    public TiledMap getTiledMap(String mapId) {
+        return tiledMaps.get(mapId);
+    }
+
+    /** Construit la carte du jeu à partir de la carte Tiled. */
+    private GameMap buildMap(String mapId, TiledMap tiledMap) {
+        MapProperties properties = tiledMap.getProperties();
+        int columns = properties.get("width", Integer.class);
+        int rows = properties.get("height", Integer.class);
+        int tileSize = properties.get("tilewidth", Integer.class);
+        String name = properties.get("name", mapId, String.class);
+        String music = properties.get("music", null, String.class);
+
+        GameMap map = new GameMap(mapId, name, music, columns, rows, tileSize);
+        readSpawns(tiledMap, map);
+        return map;
+    }
+
+    /** Lit les points d'apparition du calque "spawns". */
+    private void readSpawns(TiledMap tiledMap, GameMap map) {
+        MapLayer layer = tiledMap.getLayers().get("spawns");
+        if (layer == null) {
+            throw new IllegalArgumentException("La carte " + map.getId() + " n'a pas de calque spawns");
+        }
+        for (MapObject object : layer.getObjects()) {
+            float x = object.getProperties().get("x", Float.class);
+            float y = object.getProperties().get("y", Float.class);
+            map.addSpawn(object.getName(), x, y);
+        }
+    }
+
+    /** Libère les images de toutes les cartes chargées. */
+    public void dispose() {
+        for (TiledMap tiledMap : tiledMaps.values()) {
+            tiledMap.dispose();
+        }
+    }
+}

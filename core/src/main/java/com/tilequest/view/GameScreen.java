@@ -1,0 +1,99 @@
+package com.tilequest.view;
+
+import com.badlogic.gdx.ScreenAdapter;
+import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
+import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.utils.ScreenUtils;
+import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.tilequest.data.MapLoader;
+import com.tilequest.entity.Entity;
+import com.tilequest.world.GameMap;
+import com.tilequest.world.World;
+
+import java.util.HashMap;
+import java.util.Map;
+
+/** L'écran de jeu : fait avancer la partie et dessine la carte et les entités. */
+public class GameScreen extends ScreenAdapter {
+
+    // Taille de la zone visible, en pixels de la carte (la fenêtre est agrandie)
+    private static final float VIEW_WIDTH = 320;
+    private static final float VIEW_HEIGHT = 180;
+
+    // Taille d'une image dans les planches de sprites
+    private static final int FRAME_SIZE = 16;
+
+    // Modèle
+    private final World world;
+    private final MapLoader mapLoader;
+
+    // Affichage
+    private final OrthographicCamera camera = new OrthographicCamera();
+    private final FitViewport viewport = new FitViewport(VIEW_WIDTH, VIEW_HEIGHT, camera);
+    private final SpriteBatch batch = new SpriteBatch();
+    private final OrthogonalTiledMapRenderer mapRenderer;
+    private final Map<String, Texture> textures = new HashMap<>();
+
+    /** Crée l'écran de jeu pour une partie. */
+    public GameScreen(World world, MapLoader mapLoader) {
+        this.world = world;
+        this.mapLoader = mapLoader;
+        GameMap map = world.getMap();
+        mapRenderer = new OrthogonalTiledMapRenderer(mapLoader.getTiledMap(map.getId()));
+        camera.position.set(map.getWidth() / 2, map.getHeight() / 2, 0);
+    }
+
+    @Override
+    public void render(float delta) {
+        world.update(delta);
+
+        ScreenUtils.clear(0, 0, 0, 1);
+        viewport.apply();
+        camera.update();
+
+        // Carte
+        mapRenderer.setView(camera);
+        mapRenderer.render();
+
+        // Entités, puis le héros par-dessus
+        batch.setProjectionMatrix(camera.combined);
+        batch.begin();
+        for (Entity entity : world.getMap().getEntities()) {
+            drawEntity(entity);
+        }
+        drawEntity(world.getHero());
+        batch.end();
+    }
+
+    /** Dessine la première image du sprite, centrée sur la largeur de l'entité et posée en bas. */
+    private void drawEntity(Entity entity) {
+        if (entity.getSprite() == null) {
+            return;
+        }
+        Texture texture = textures.get(entity.getSprite());
+        if (texture == null) {
+            texture = new Texture(entity.getSprite());
+            textures.put(entity.getSprite(), texture);
+        }
+        Rectangle bounds = entity.getBounds();
+        float x = bounds.x + (bounds.width - FRAME_SIZE) / 2;
+        batch.draw(texture, x, bounds.y, 0, 0, FRAME_SIZE, FRAME_SIZE);
+    }
+
+    @Override
+    public void resize(int width, int height) {
+        viewport.update(width, height);
+    }
+
+    @Override
+    public void dispose() {
+        batch.dispose();
+        mapRenderer.dispose();
+        for (Texture texture : textures.values()) {
+            texture.dispose();
+        }
+    }
+}
