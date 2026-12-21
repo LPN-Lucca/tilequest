@@ -1,6 +1,7 @@
 package com.tilequest;
 
 import com.badlogic.gdx.Game;
+import com.tilequest.controller.InputController;
 import com.tilequest.data.MapLoader;
 import com.tilequest.entity.Hero;
 import com.tilequest.view.GameScreen;
@@ -22,7 +23,7 @@ public class TileQuestGame extends Game {
 
         World world = new World(hero);
         world.enterMap(map, "start");
-        setScreen(new GameScreen(world, mapLoader));
+        setScreen(new GameScreen(world, mapLoader, new InputController(hero)));
     }
 
     @Override

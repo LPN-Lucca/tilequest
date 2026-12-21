@@ -8,6 +8,7 @@ import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.tilequest.controller.InputController;
 import com.tilequest.data.MapLoader;
 import com.tilequest.entity.Entity;
 import com.tilequest.world.GameMap;
@@ -26,9 +27,10 @@ public class GameScreen extends ScreenAdapter {
     // Taille d'une image dans les planches de sprites
     private static final int FRAME_SIZE = 16;
 
-    // Modèle
+    // Modèle et contrôleur
     private final World world;
     private final MapLoader mapLoader;
+    private final InputController input;
 
     // Affichage
     private final OrthographicCamera camera = new OrthographicCamera();
@@ -38,9 +40,10 @@ public class GameScreen extends ScreenAdapter {
     private final Map<String, Texture> textures = new HashMap<>();
 
     /** Crée l'écran de jeu pour une partie. */
-    public GameScreen(World world, MapLoader mapLoader) {
+    public GameScreen(World world, MapLoader mapLoader, InputController input) {
         this.world = world;
         this.mapLoader = mapLoader;
+        this.input = input;
         GameMap map = world.getMap();
         mapRenderer = new OrthogonalTiledMapRenderer(mapLoader.getTiledMap(map.getId()));
         camera.position.set(map.getWidth() / 2, map.getHeight() / 2, 0);
@@ -48,6 +51,7 @@ public class GameScreen extends ScreenAdapter {
 
     @Override
     public void render(float delta) {
+        input.update();
         world.update(delta);
 
         ScreenUtils.clear(0, 0, 0, 1);
