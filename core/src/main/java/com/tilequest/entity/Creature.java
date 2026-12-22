@@ -1,5 +1,6 @@
 package com.tilequest.entity;
 
+import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import com.tilequest.world.Direction;
 import com.tilequest.world.World;
@@ -41,7 +42,10 @@ public abstract class Creature extends Entity {
             // Même vitesse en diagonale qu'en ligne droite
             direction.nor();
             facing = Direction.fromVector(direction);
-            move(direction.x * speed * delta, direction.y * speed * delta);
+
+            // Un axe après l'autre : contre un mur, la créature glisse au lieu de s'arrêter
+            move(direction.x * speed * delta, 0, world);
+            move(0, direction.y * speed * delta, world);
         }
         afterMove(delta, world);
     }
@@ -53,10 +57,12 @@ public abstract class Creature extends Entity {
     protected void afterMove(float delta, World world) {
     }
 
-    /** Avance de (dx, dy) pixels. */
-    private void move(float dx, float dy) {
-        bounds.x += dx;
-        bounds.y += dy;
+    /** Avance de (dx, dy) pixels, sauf si une tuile solide bloque le passage. */
+    private void move(float dx, float dy, World world) {
+        Rectangle next = new Rectangle(bounds.x + dx, bounds.y + dy, bounds.width, bounds.height);
+        if (!world.isSolid(next)) {
+            bounds.setPosition(next.x, next.y);
+        }
     }
 
     // Vie

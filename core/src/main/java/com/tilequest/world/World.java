@@ -1,5 +1,6 @@
 package com.tilequest.world;
 
+import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import com.tilequest.entity.Entity;
 import com.tilequest.entity.Hero;
@@ -31,6 +32,11 @@ public class World {
         for (Entity entity : map.getEntities()) {
             entity.update(delta, this);
         }
+    }
+
+    /** Indique si une zone de la carte courante est bloquée. */
+    public boolean isSolid(Rectangle area) {
+        return map.isSolid(area);
     }
 
     public Hero getHero() {

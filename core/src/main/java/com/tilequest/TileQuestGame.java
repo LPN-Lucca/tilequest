@@ -12,6 +12,7 @@ import com.tilequest.world.World;
 public class TileQuestGame extends Game {
 
     private MapLoader mapLoader;
+    private InputController input;
 
     @Override
     public void create() {
@@ -23,7 +24,15 @@ public class TileQuestGame extends Game {
 
         World world = new World(hero);
         world.enterMap(map, "start");
-        setScreen(new GameScreen(world, mapLoader, new InputController(hero)));
+        input = new InputController(hero);
+        setScreen(new GameScreen(world, mapLoader));
+    }
+
+    /** À chaque image : lit le clavier, puis l'écran fait avancer et dessine la partie. */
+    @Override
+    public void render() {
+        input.update();
+        super.render();
     }
 
     @Override

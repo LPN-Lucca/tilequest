@@ -4,6 +4,7 @@ import com.badlogic.gdx.maps.MapLayer;
 import com.badlogic.gdx.maps.MapObject;
 import com.badlogic.gdx.maps.MapProperties;
 import com.badlogic.gdx.maps.tiled.TiledMap;
+import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.tilequest.world.GameMap;
 
@@ -46,8 +47,24 @@ public class MapLoader {
         String music = properties.get("music", null, String.class);
 
         GameMap map = new GameMap(mapId, name, music, columns, rows, tileSize);
+        readSolidTiles(tiledMap, map);
         readSpawns(tiledMap, map);
         return map;
+    }
+
+    /** Lit les tuiles qui ont la propriété solid = true, dans tous les calques de tuiles. */
+    private void readSolidTiles(TiledMap tiledMap, GameMap map) {
+        for (TiledMapTileLayer layer : tiledMap.getLayers().getByType(TiledMapTileLayer.class)) {
+            for (int column = 0; column < layer.getWidth(); column++) {
+                for (int row = 0; row < layer.getHeight(); row++) {
+                    // Une case vide n'a pas de cellule
+                    TiledMapTileLayer.Cell cell = layer.getCell(column, row);
+                    if (cell != null && cell.getTile().getProperties().get("solid", false, Boolean.class)) {
+                        map.setSolid(column, row);
+                    }
+                }
+            }
+        }
     }
 
     /** Lit les points d'apparition du calque "spawns". */
