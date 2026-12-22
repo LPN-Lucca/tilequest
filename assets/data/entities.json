@@ -1,0 +1,9 @@
+{
+  "hero": {
+    "sprite": "sprites/hero.png",
+    "width": 12,
+    "height": 12,
+    "hp": 6,
+    "speed": 80
+  }
+}

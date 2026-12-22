@@ -1,7 +1,10 @@
 package com.tilequest;
 
 import com.badlogic.gdx.Game;
+import com.badlogic.gdx.Gdx;
 import com.tilequest.controller.InputController;
+import com.tilequest.data.EntityCatalog;
+import com.tilequest.data.EntityConfig;
 import com.tilequest.data.MapLoader;
 import com.tilequest.entity.Hero;
 import com.tilequest.view.GameScreen;
@@ -19,13 +22,21 @@ public class TileQuestGame extends Game {
         mapLoader = new MapLoader();
         GameMap map = mapLoader.load("test");
 
-        // Valeurs provisoires du héros : elles viendront de entities.json
-        Hero hero = new Hero("hero", "sprites/hero.png", 0, 0, 12, 12, 6, 80);
+        // Les valeurs du héros viennent de entities.json
+        EntityCatalog catalog = new EntityCatalog(Gdx.files.internal("data/entities.json").readString("UTF-8"));
+        Hero hero = createHero(catalog.get("hero"));
 
         World world = new World(hero);
         world.enterMap(map, "start");
         input = new InputController(hero);
         setScreen(new GameScreen(world, mapLoader));
+    }
+
+    /** Crée le héros avec ses valeurs. Sa position est donnée ensuite par la carte. */
+    private Hero createHero(EntityConfig config) {
+        return new Hero(config.getType(), config.getString("sprite"), 0, 0,
+            config.getFloat("width"), config.getFloat("height"),
+            config.getInt("hp"), config.getFloat("speed"));
     }
 
     /** À chaque image : lit le clavier, puis l'écran fait avancer et dessine la partie. */
