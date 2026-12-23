@@ -10,6 +10,7 @@ public class World {
 
     private final Hero hero;
     private GameMap map;
+    private int score;
 
     /** Crée la partie avec son héros. */
     public World(Hero hero) {
@@ -37,6 +38,18 @@ public class World {
     /** Indique si une zone de la carte courante est bloquée. */
     public boolean isSolid(Rectangle area) {
         return map.isSolid(area);
+    }
+
+    /** Ajoute des points au score de la partie. */
+    public void addScore(int points) {
+        if (points < 0) {
+            throw new IllegalArgumentException("Les points ne peuvent pas être négatifs");
+        }
+        score += points;
+    }
+
+    public int getScore() {
+        return score;
     }
 
     public Hero getHero() {
