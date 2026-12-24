@@ -1,8 +1,15 @@
 package com.tilequest;
 
+import com.tilequest.data.ContentException;
 import com.tilequest.data.EntityConfig;
 import com.tilequest.data.EntityFactory;
 import com.tilequest.entity.Hero;
+import com.tilequest.entity.Monster;
+import com.tilequest.move.ChaseMove;
+import com.tilequest.move.MoveStrategy;
+import com.tilequest.move.PatrolMove;
+import com.tilequest.move.WanderMove;
+import com.tilequest.world.Direction;
 
 /** Enregistre dans la factory toutes les sortes d'entités du jeu. */
 public class GameContent {
@@ -10,6 +17,7 @@ public class GameContent {
     /** Associe chaque kind de entities.json à la fonction qui le crée : une ligne par kind. */
     public static void registerAll(EntityFactory factory) {
         factory.register("hero", GameContent::createHero);
+        factory.register("monster", GameContent::createMonster);
     }
 
     /** Crée le héros avec ses valeurs. */
@@ -17,5 +25,38 @@ public class GameContent {
         return new Hero(config.getType(), config.getString("sprite"), x, y,
             config.getFloat("width"), config.getFloat("height"),
             config.getInt("hp"), config.getFloat("speed"));
+    }
+
+    /** Crée un monstre avec ses valeurs et son déplacement. */
+    private static Monster createMonster(EntityConfig config, float x, float y) {
+        return new Monster(config.getType(), config.getString("sprite"), x, y,
+            config.getFloat("width"), config.getFloat("height"),
+            config.getInt("hp"), config.getFloat("speed"), createMove(config));
+    }
+
+    /** Crée le déplacement demandé par la valeur "move". */
+    private static MoveStrategy createMove(EntityConfig config) {
+        String move = config.getString("move");
+        switch (move) {
+            case "wander":
+                return new WanderMove(config.getFloat("stepTime"));
+            case "chase":
+                return new ChaseMove(config.getFloat("range"));
+            case "patrol":
+                return new PatrolMove(readDirection(config), config.getFloat("distance"));
+            default:
+                throw new ContentException("Le déplacement " + move + " du type " + config.getType() + " n'existe pas");
+        }
+    }
+
+    /** Lit la valeur "direction" : up, down, left ou right. */
+    private static Direction readDirection(EntityConfig config) {
+        String name = config.getString("direction");
+        for (Direction direction : Direction.values()) {
+            if (direction.name().equalsIgnoreCase(name)) {
+                return direction;
+            }
+        }
+        throw new ContentException("La direction " + name + " du type " + config.getType() + " n'existe pas");
     }
 }

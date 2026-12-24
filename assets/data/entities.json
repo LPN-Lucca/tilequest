@@ -6,5 +6,36 @@
     "height": 12,
     "hp": 6,
     "speed": 80
+  },
+  "slime": {
+    "kind": "monster",
+    "sprite": "sprites/slime.png",
+    "width": 12,
+    "height": 12,
+    "hp": 2,
+    "speed": 25,
+    "move": "wander",
+    "stepTime": 1.5
+  },
+  "skeleton": {
+    "kind": "monster",
+    "sprite": "sprites/skeleton.png",
+    "width": 12,
+    "height": 12,
+    "hp": 3,
+    "speed": 45,
+    "move": "chase",
+    "range": 80
+  },
+  "bat": {
+    "kind": "monster",
+    "sprite": "sprites/bat.png",
+    "width": 12,
+    "height": 12,
+    "hp": 1,
+    "speed": 50,
+    "move": "patrol",
+    "direction": "right",
+    "distance": 64
   }
 }
