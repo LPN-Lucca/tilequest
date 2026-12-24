@@ -45,5 +45,21 @@
     "height": 12,
     "talkRange": 24,
     "lines": "Bonjour, aventurier !|Méfie-toi du squelette : il te poursuit si tu t'approches.|Bonne chance !"
+  },
+  "potion": {
+    "kind": "item",
+    "sprite": "sprites/potion.png",
+    "width": 10,
+    "height": 10,
+    "effect": "heal",
+    "amount": 2
+  },
+  "coin": {
+    "kind": "item",
+    "sprite": "sprites/coin.png",
+    "width": 10,
+    "height": 10,
+    "effect": "coin",
+    "points": 10
   }
 }

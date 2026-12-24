@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.10.2" orientation="orthogonal" renderorder="right-down" width="30" height="20" tilewidth="16" tileheight="16" infinite="0" nextlayerid="4" nextobjectid="6">
+<map version="1.10" tiledversion="1.10.2" orientation="orthogonal" renderorder="right-down" width="30" height="20" tilewidth="16" tileheight="16" infinite="0" nextlayerid="4" nextobjectid="9">
  <properties>
   <property name="name" value="Carte de test"/>
  </properties>
@@ -56,6 +56,15 @@
    <point/>
   </object>
   <object id="5" type="villager" x="190" y="200">
+   <point/>
+  </object>
+  <object id="6" type="potion" x="210" y="250">
+   <point/>
+  </object>
+  <object id="7" type="coin" x="264" y="200">
+   <point/>
+  </object>
+  <object id="8" type="coin" x="296" y="200">
    <point/>
   </object>
  </objectgroup>
