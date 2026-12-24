@@ -32,7 +32,11 @@ public class World {
         hero.update(delta, this);
         for (Entity entity : map.getEntities()) {
             entity.update(delta, this);
+            if (entity.getBounds().overlaps(hero.getBounds())) {
+                entity.onTouchHero(this);
+            }
         }
+        map.getEntities().removeIf(Entity::isRemoved);
     }
 
     /** Indique si une zone de la carte courante est bloquée. */
