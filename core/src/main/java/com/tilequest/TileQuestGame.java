@@ -5,7 +5,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.tilequest.controller.InputController;
 import com.tilequest.data.EntityCatalog;
-import com.tilequest.data.EntityConfig;
+import com.tilequest.data.EntityFactory;
 import com.tilequest.data.MapLoader;
 import com.tilequest.entity.Hero;
 import com.tilequest.view.GameScreen;
@@ -13,15 +13,21 @@ import com.tilequest.view.TitleScreen;
 import com.tilequest.world.GameMap;
 import com.tilequest.world.World;
 
+import java.util.Map;
+
 /** Point d'entrée du jeu : ouvre l'écran titre, puis crée la partie. */
 public class TileQuestGame extends Game {
 
+    private EntityFactory factory;
     private MapLoader mapLoader;
     private InputController input;
 
     @Override
     public void create() {
-        mapLoader = new MapLoader();
+        // Les valeurs des entités viennent de entities.json
+        factory = new EntityFactory(new EntityCatalog(Gdx.files.internal("data/entities.json").readString("UTF-8")));
+        GameContent.registerAll(factory);
+        mapLoader = new MapLoader(factory);
         setScreen(new TitleScreen(this::startGame));
     }
 
@@ -29,9 +35,8 @@ public class TileQuestGame extends Game {
     private void startGame() {
         GameMap map = mapLoader.load("test");
 
-        // Les valeurs du héros viennent de entities.json
-        EntityCatalog catalog = new EntityCatalog(Gdx.files.internal("data/entities.json").readString("UTF-8"));
-        Hero hero = createHero(catalog.get("hero"));
+        // La position du héros est donnée ensuite par la carte
+        Hero hero = (Hero) factory.create("hero", 0, 0, Map.of());
 
         World world = new World(hero);
         world.enterMap(map, "start");
@@ -40,13 +45,6 @@ public class TileQuestGame extends Game {
         Screen oldScreen = getScreen();
         setScreen(new GameScreen(world, mapLoader));
         oldScreen.dispose();
-    }
-
-    /** Crée le héros avec ses valeurs. Sa position est donnée ensuite par la carte. */
-    private Hero createHero(EntityConfig config) {
-        return new Hero(config.getType(), config.getString("sprite"), 0, 0,
-            config.getFloat("width"), config.getFloat("height"),
-            config.getInt("hp"), config.getFloat("speed"));
     }
 
     /** À chaque image : lit le clavier, puis l'écran fait avancer et dessine la partie. */

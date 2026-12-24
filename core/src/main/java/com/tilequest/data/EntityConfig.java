@@ -1,5 +1,6 @@
 package com.tilequest.data;
 
+import java.util.HashMap;
 import java.util.Map;
 
 /** Les valeurs d'un type d'entité, lues dans entities.json. */
@@ -12,6 +13,13 @@ public class EntityConfig {
     public EntityConfig(String type, Map<String, String> values) {
         this.type = type;
         this.values = values;
+    }
+
+    /** Renvoie les mêmes valeurs, remplacées ou complétées par celles données. */
+    public EntityConfig with(Map<String, String> newValues) {
+        Map<String, String> merged = new HashMap<>(values);
+        merged.putAll(newValues);
+        return new EntityConfig(type, merged);
     }
 
     public String getType() {

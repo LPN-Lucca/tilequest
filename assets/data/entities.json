@@ -1,5 +1,6 @@
 {
   "hero": {
+    "kind": "hero",
     "sprite": "sprites/hero.png",
     "width": 12,
     "height": 12,
