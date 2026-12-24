@@ -4,8 +4,12 @@ import com.tilequest.data.ContentException;
 import com.tilequest.data.EntityConfig;
 import com.tilequest.data.EntityFactory;
 import com.tilequest.entity.Hero;
+import com.tilequest.entity.Item;
 import com.tilequest.entity.Monster;
 import com.tilequest.entity.Npc;
+import com.tilequest.item.CoinEffect;
+import com.tilequest.item.HealEffect;
+import com.tilequest.item.ItemEffect;
 import com.tilequest.move.ChaseMove;
 import com.tilequest.move.MoveStrategy;
 import com.tilequest.move.PatrolMove;
@@ -22,6 +26,7 @@ public class GameContent {
         factory.register("hero", GameContent::createHero);
         factory.register("monster", GameContent::createMonster);
         factory.register("npc", GameContent::createNpc);
+        factory.register("item", GameContent::createItem);
     }
 
     /** Crée le héros avec ses valeurs. */
@@ -43,6 +48,25 @@ public class GameContent {
         return new Npc(config.getType(), config.getString("sprite"), x, y,
             config.getFloat("width"), config.getFloat("height"),
             List.of(config.getString("lines").split("\\|")), config.getFloat("talkRange"));
+    }
+
+    /** Crée un objet avec son effet. */
+    private static Item createItem(EntityConfig config, float x, float y) {
+        return new Item(config.getType(), config.getString("sprite"), x, y,
+            config.getFloat("width"), config.getFloat("height"), createEffect(config));
+    }
+
+    /** Crée l'effet demandé par la valeur "effect". */
+    private static ItemEffect createEffect(EntityConfig config) {
+        String effect = config.getString("effect");
+        switch (effect) {
+            case "heal":
+                return new HealEffect(config.getInt("amount"));
+            case "coin":
+                return new CoinEffect(config.getInt("points"));
+            default:
+                throw new ContentException("L'effet " + effect + " du type " + config.getType() + " n'existe pas");
+        }
     }
 
     /** Crée le déplacement demandé par la valeur "move". */
