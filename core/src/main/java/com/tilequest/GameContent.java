@@ -5,11 +5,14 @@ import com.tilequest.data.EntityConfig;
 import com.tilequest.data.EntityFactory;
 import com.tilequest.entity.Hero;
 import com.tilequest.entity.Monster;
+import com.tilequest.entity.Npc;
 import com.tilequest.move.ChaseMove;
 import com.tilequest.move.MoveStrategy;
 import com.tilequest.move.PatrolMove;
 import com.tilequest.move.WanderMove;
 import com.tilequest.world.Direction;
+
+import java.util.List;
 
 /** Enregistre dans la factory toutes les sortes d'entités du jeu. */
 public class GameContent {
@@ -18,6 +21,7 @@ public class GameContent {
     public static void registerAll(EntityFactory factory) {
         factory.register("hero", GameContent::createHero);
         factory.register("monster", GameContent::createMonster);
+        factory.register("npc", GameContent::createNpc);
     }
 
     /** Crée le héros avec ses valeurs. */
@@ -32,6 +36,13 @@ public class GameContent {
         return new Monster(config.getType(), config.getString("sprite"), x, y,
             config.getFloat("width"), config.getFloat("height"),
             config.getInt("hp"), config.getFloat("speed"), createMove(config));
+    }
+
+    /** Crée un personnage : ses répliques sont séparées par | dans la valeur "lines". */
+    private static Npc createNpc(EntityConfig config, float x, float y) {
+        return new Npc(config.getType(), config.getString("sprite"), x, y,
+            config.getFloat("width"), config.getFloat("height"),
+            List.of(config.getString("lines").split("\\|")), config.getFloat("talkRange"));
     }
 
     /** Crée le déplacement demandé par la valeur "move". */

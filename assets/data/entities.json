@@ -37,5 +37,13 @@
     "move": "patrol",
     "direction": "right",
     "distance": 64
+  },
+  "villager": {
+    "kind": "npc",
+    "sprite": "sprites/villager.png",
+    "width": 12,
+    "height": 12,
+    "talkRange": 24,
+    "lines": "Bonjour, aventurier !|Méfie-toi du squelette : il te poursuit si tu t'approches.|Bonne chance !"
   }
 }
