@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.10.2" orientation="orthogonal" renderorder="right-down" width="30" height="20" tilewidth="16" tileheight="16" infinite="0" nextlayerid="4" nextobjectid="9">
+<map version="1.10" tiledversion="1.10.2" orientation="orthogonal" renderorder="right-down" width="30" height="20" tilewidth="16" tileheight="16" infinite="0" nextlayerid="4" nextobjectid="11">
  <properties>
   <property name="name" value="Carte de test"/>
  </properties>
@@ -44,6 +44,9 @@
   <object id="1" name="start" x="232" y="200">
    <point/>
   </object>
+  <object id="9" name="from_village" x="40" y="158">
+   <point/>
+  </object>
  </objectgroup>
  <objectgroup id="3" name="entities">
   <object id="2" type="slime" x="120" y="110">
@@ -66,6 +69,12 @@
   </object>
   <object id="8" type="coin" x="296" y="200">
    <point/>
+  </object>
+  <object id="10" type="portal" x="16" y="144" width="16" height="16">
+   <properties>
+    <property name="map" value="village"/>
+    <property name="spawn" value="from_forest"/>
+   </properties>
   </object>
  </objectgroup>
 </map>

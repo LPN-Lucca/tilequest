@@ -33,7 +33,7 @@ public class TileQuestGame extends Game {
 
     /** Crée une partie et remplace l'écran affiché par l'écran de jeu. */
     private void startGame() {
-        GameMap map = mapLoader.load("test");
+        GameMap map = mapLoader.load("village");
 
         // La position du héros est donnée ensuite par la carte
         Hero hero = (Hero) factory.create("hero", 0, 0, Map.of());
