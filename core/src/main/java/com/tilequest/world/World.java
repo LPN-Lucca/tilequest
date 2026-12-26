@@ -5,12 +5,19 @@ import com.badlogic.gdx.math.Vector2;
 import com.tilequest.entity.Entity;
 import com.tilequest.entity.Hero;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /** La partie en cours : le héros et la carte où il se trouve. */
 public class World {
 
     private final Hero hero;
     private GameMap map;
     private int score;
+    private GameStatus status = GameStatus.PLAYING;
+
+    // Ceux qui sont prévenus des événements (patron Observer)
+    private final List<GameListener> listeners = new ArrayList<>();
 
     /** Crée la partie avec son héros. */
     public World(Hero hero) {
@@ -20,23 +27,78 @@ public class World {
         this.hero = hero;
     }
 
+    /** Ajoute quelqu'un à prévenir des événements de la partie. */
+    public void addListener(GameListener listener) {
+        if (listener == null) {
+            throw new IllegalArgumentException("Le listener ne peut pas être nul");
+        }
+        listeners.add(listener);
+    }
+
     /** Change de carte et place le héros sur un point d'apparition. */
     public void enterMap(GameMap newMap, String spawnName) {
         Vector2 spawn = newMap.getSpawn(spawnName);
         map = newMap;
         hero.setPosition(spawn.x, spawn.y);
+        for (GameListener listener : listeners) {
+            listener.onMapChanged(map);
+        }
     }
 
-    /** Fait avancer la partie d'une image. */
+    /** Fait avancer la partie d'une image, sauf si elle est finie. */
     public void update(float delta) {
+        if (status != GameStatus.PLAYING) {
+            return;
+        }
+        int hpBefore = hero.getHp();
         hero.update(delta, this);
-        for (Entity entity : map.getEntities()) {
+        updateEntities(delta);
+
+        // Les dégâts reçus pendant l'image
+        if (hero.getHp() < hpBefore) {
+            for (GameListener listener : listeners) {
+                listener.onHeroHurt();
+            }
+        }
+        if (hero.isDead()) {
+            endGame(GameStatus.LOST);
+        }
+    }
+
+    /** Fait avancer les entités de la carte et retire celles qui ont disparu. */
+    private void updateEntities(float delta) {
+        GameMap currentMap = map;
+        for (Entity entity : currentMap.getEntities()) {
             entity.update(delta, this);
             if (entity.getBounds().overlaps(hero.getBounds())) {
                 entity.onTouchHero(this);
             }
+            // Le héros a changé de carte : les autres entités ne peuvent plus le toucher
+            if (map != currentMap) {
+                break;
+            }
         }
-        map.getEntities().removeIf(Entity::isRemoved);
+        currentMap.getEntities().removeIf(Entity::isRemoved);
+    }
+
+    /** Gagne la partie. */
+    public void win() {
+        endGame(GameStatus.WON);
+    }
+
+    /** Termine la partie, une seule fois. */
+    private void endGame(GameStatus result) {
+        if (status != GameStatus.PLAYING) {
+            return;
+        }
+        status = result;
+        for (GameListener listener : listeners) {
+            listener.onGameEnded(status);
+        }
+    }
+
+    public GameStatus getStatus() {
+        return status;
     }
 
     /** Indique si une zone de la carte courante est bloquée. */
