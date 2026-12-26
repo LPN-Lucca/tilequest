@@ -75,12 +75,14 @@ public abstract class Creature extends Entity {
         hp = Math.max(0, hp - amount);
     }
 
-    /** Rend des points de vie, sans dépasser le maximum. */
+    /** Rend des points de vie, sans dépasser le maximum. Sans effet sur une créature morte. */
     public void heal(int amount) {
         if (amount < 0) {
             throw new IllegalArgumentException("Le soin ne peut pas être négatif");
         }
-        hp = Math.min(maxHp, hp + amount);
+        if (!isDead()) {
+            hp = Math.min(maxHp, hp + amount);
+        }
     }
 
     /** Indique si la créature n'a plus de vie. */

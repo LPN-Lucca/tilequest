@@ -47,7 +47,7 @@ public class GameMap {
 
     /** Indique si une zone touche une tuile solide ou sort de la carte. */
     public boolean isSolid(Rectangle area) {
-        // Hors de la carte = bloqué
+        // On ne peut pas sortir de la carte
         if (area.x < 0 || area.y < 0 || area.x + area.width > getWidth() || area.y + area.height > getHeight()) {
             return true;
         }

@@ -79,7 +79,7 @@ public class MapLoader {
     private void readSpawns(TiledMap tiledMap, GameMap map) {
         MapLayer layer = tiledMap.getLayers().get("spawns");
         if (layer == null) {
-            throw new IllegalArgumentException("La carte " + map.getId() + " n'a pas de calque spawns");
+            throw new ContentException("La carte " + map.getId() + " n'a pas de calque spawns");
         }
         for (MapObject object : layer.getObjects()) {
             float x = object.getProperties().get("x", Float.class);

@@ -8,7 +8,7 @@ import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
 
-/** Tests du déplacement du héros et de ses collisions. */
+/** Tests du déplacement du héros, de ses collisions et de sa vie. */
 public class HeroTest {
 
     private static final float DELTA = 0.01f;
@@ -67,6 +67,22 @@ public class HeroTest {
         hero.addDirection(Direction.RIGHT);
         world.update(0.1f);
         assertPosition(50, 57.07f);
+    }
+
+    @Test
+    public void healGivesHpBackUpToTheMaximum() {
+        hero.damage(3);
+        hero.heal(2);
+        assertEquals(5, hero.getHp());
+        hero.heal(10);
+        assertEquals(6, hero.getHp());
+    }
+
+    @Test
+    public void deadHeroCannotBeHealed() {
+        hero.damage(6);
+        hero.heal(2);
+        assertEquals(0, hero.getHp());
     }
 
     /** Vérifie la position du héros. */

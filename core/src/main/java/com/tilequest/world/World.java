@@ -51,7 +51,7 @@ public class World {
         }
     }
 
-    /** Demande un changement de carte : l'écran de jeu charge la carte à la fin de l'image. */
+    /** Demande un changement de carte : TileQuestGame charge la carte à la fin de l'image. */
     public void requestTravel(String mapId, String spawnName) {
         nextMapId = mapId;
         nextSpawn = spawnName;
