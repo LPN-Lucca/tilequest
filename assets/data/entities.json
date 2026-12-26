@@ -61,5 +61,10 @@
     "height": 10,
     "effect": "coin",
     "points": 10
+  },
+  "portal": {
+    "kind": "portal",
+    "width": 16,
+    "height": 16
   }
 }

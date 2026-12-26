@@ -16,6 +16,10 @@ public class World {
     private int score;
     private GameStatus status = GameStatus.PLAYING;
 
+    // Voyage demandé par un portail, ou null
+    private String nextMapId;
+    private String nextSpawn;
+
     // Ceux qui sont prévenus des événements (patron Observer)
     private final List<GameListener> listeners = new ArrayList<>();
 
@@ -40,9 +44,26 @@ public class World {
         Vector2 spawn = newMap.getSpawn(spawnName);
         map = newMap;
         hero.setPosition(spawn.x, spawn.y);
+        nextMapId = null;
+        nextSpawn = null;
         for (GameListener listener : listeners) {
             listener.onMapChanged(map);
         }
+    }
+
+    /** Demande un changement de carte : l'écran de jeu charge la carte à la fin de l'image. */
+    public void requestTravel(String mapId, String spawnName) {
+        nextMapId = mapId;
+        nextSpawn = spawnName;
+    }
+
+    /** Renvoie la carte demandée par un portail, ou null s'il n'y en a pas. */
+    public String getNextMapId() {
+        return nextMapId;
+    }
+
+    public String getNextSpawn() {
+        return nextSpawn;
     }
 
     /** Fait avancer la partie d'une image, sauf si elle est finie. */

@@ -7,6 +7,7 @@ import com.tilequest.entity.Hero;
 import com.tilequest.entity.Item;
 import com.tilequest.entity.Monster;
 import com.tilequest.entity.Npc;
+import com.tilequest.entity.Portal;
 import com.tilequest.item.CoinEffect;
 import com.tilequest.item.HealEffect;
 import com.tilequest.item.ItemEffect;
@@ -27,6 +28,7 @@ public class GameContent {
         factory.register("monster", GameContent::createMonster);
         factory.register("npc", GameContent::createNpc);
         factory.register("item", GameContent::createItem);
+        factory.register("portal", GameContent::createPortal);
     }
 
     /** Crée le héros avec ses valeurs. */
@@ -54,6 +56,13 @@ public class GameContent {
     private static Item createItem(EntityConfig config, float x, float y) {
         return new Item(config.getType(), config.getString("sprite"), x, y,
             config.getFloat("width"), config.getFloat("height"), createEffect(config));
+    }
+
+    /** Crée un portail : sa destination est donnée par les propriétés de l'objet dans Tiled. */
+    private static Portal createPortal(EntityConfig config, float x, float y) {
+        return new Portal(config.getType(), config.getString("sprite", null), x, y,
+            config.getFloat("width"), config.getFloat("height"),
+            config.getString("map"), config.getString("spawn"));
     }
 
     /** Crée l'effet demandé par la valeur "effect". */

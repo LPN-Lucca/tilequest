@@ -53,6 +53,9 @@ public class GameScreen extends ScreenAdapter {
     public void render(float delta) {
         // Si le jeu se fige un instant, personne ne doit sauter par-dessus un mur
         world.update(Math.min(delta, MAX_DELTA));
+        if (world.getNextMapId() != null) {
+            changeMap();
+        }
 
         ScreenUtils.clear(0, 0, 0, 1);
         viewport.apply();
@@ -70,6 +73,14 @@ public class GameScreen extends ScreenAdapter {
         }
         drawEntity(world.getHero());
         batch.end();
+    }
+
+    /** Charge la carte demandée par un portail et y place le héros. */
+    private void changeMap() {
+        GameMap map = mapLoader.load(world.getNextMapId());
+        world.enterMap(map, world.getNextSpawn());
+        mapRenderer.setMap(mapLoader.getTiledMap(map.getId()));
+        camera.position.set(map.getWidth() / 2, map.getHeight() / 2, 0);
     }
 
     /** Dessine la première image du sprite, centrée sur la largeur de l'entité et posée en bas. */
