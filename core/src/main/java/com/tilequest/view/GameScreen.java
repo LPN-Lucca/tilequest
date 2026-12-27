@@ -42,11 +42,13 @@ public class GameScreen extends ScreenAdapter implements GameListener {
     private final SpriteBatch batch = new SpriteBatch();
     private final OrthogonalTiledMapRenderer mapRenderer;
     private final Map<String, Texture> textures = new HashMap<>();
+    private final Hud hud;
 
     /** Crée l'écran de jeu pour une partie. */
     public GameScreen(World world, MapLoader mapLoader) {
         this.world = world;
         this.mapLoader = mapLoader;
+        hud = new Hud(world);
         mapRenderer = new OrthogonalTiledMapRenderer(mapLoader.getTiledMap(world.getMap().getId()));
         world.addListener(this);
     }
@@ -75,6 +77,9 @@ public class GameScreen extends ScreenAdapter implements GameListener {
         }
         drawEntity(world.getHero());
         batch.end();
+
+        // Vie et score, par-dessus tout le reste
+        hud.render();
     }
 
     /** Centre la caméra sur le héros, sans montrer ce qui est hors de la carte. */
@@ -113,12 +118,14 @@ public class GameScreen extends ScreenAdapter implements GameListener {
     @Override
     public void resize(int width, int height) {
         viewport.update(width, height);
+        hud.resize(width, height);
     }
 
     @Override
     public void dispose() {
         batch.dispose();
         mapRenderer.dispose();
+        hud.dispose();
         for (Texture texture : textures.values()) {
             texture.dispose();
         }
