@@ -1,33 +1,137 @@
 # TileQuest
 
-A [libGDX](https://libgdx.com/) project generated with [gdx-liftoff](https://github.com/libgdx/gdx-liftoff).
+TileQuest est un petit RPG en 2D vu de dessus, fait en Java avec LibGDX pour le cours de
+Programmation et conception orientée objet (L3 Informatique).
 
-This project was generated with a template including simple application launchers and a main class extending `Game` that sets the first screen.
+Le héros se promène sur des cartes reliées par des portails. Il ramasse des pièces pour
+augmenter son score et des potions pour se soigner, et croise des habitants et des monstres.
 
-## Platforms
+Le but du projet est surtout le moteur : **les cartes, les monstres et les objets s'ajoutent
+avec Tiled et le fichier `entities.json`, sans modifier le code Java.**
 
-- `core`: Main module with the application logic shared by all platforms.
-- `lwjgl3`: Primary desktop platform using LWJGL3; was called 'desktop' in older docs.
+Dépôt GitHub : https://github.com/LPN-Lucca/tilequest
 
-## Gradle
+## Équipe
 
-This project uses [Gradle](https://gradle.org/) to manage dependencies.
-The Gradle wrapper was included, so you can run Gradle tasks using `gradlew.bat` or `./gradlew` commands.
-Useful Gradle tasks and flags:
+- Lucca Lepan
+- Elyess Khelifi
+- Ali Admessiev
+- Enass Kioua
 
-- `--continue`: when using this flag, errors will not stop the tasks from running.
-- `--daemon`: thanks to this flag, Gradle daemon will be used to run chosen tasks.
-- `--offline`: when using this flag, cached dependency archives will be used.
-- `--refresh-dependencies`: this flag forces validation of all dependencies. Useful for snapshot versions.
-- `build`: builds sources and archives of every project.
-- `cleanEclipse`: removes Eclipse project data.
-- `cleanIdea`: removes IntelliJ project data.
-- `clean`: removes `build` folders, which store compiled classes and built archives.
-- `eclipse`: generates Eclipse project data.
-- `idea`: generates IntelliJ project data.
-- `lwjgl3:jar`: builds application's runnable jar, which can be found at `lwjgl3/build/libs`.
-- `lwjgl3:run`: starts the application.
-- `test`: runs unit tests (if any).
+## Installer et lancer le jeu
 
-Note that most tasks that are not specific to a single project can be run with `name:` prefix, where the `name` should be replaced with the ID of a specific project.
-For example, `core:clean` removes `build` folder only from the `core` project.
+Il faut **Java 17** ou plus récent (https://adoptium.net). Gradle se télécharge tout seul la
+première fois, il faut donc une connexion Internet.
+
+```bash
+git clone https://github.com/LPN-Lucca/tilequest
+cd tilequest
+```
+
+| Système | Lancer le jeu |
+| --- | --- |
+| Linux et macOS | `./run.sh` |
+| Windows | `run.bat` (ou `.\run.bat` dans PowerShell) |
+
+Le script vérifie la version de Java, compile le projet et ouvre le jeu.
+
+Pour compiler sans lancer le jeu : `./gradlew build` (Windows : `gradlew.bat build`).
+
+## Touches
+
+| Touche | Action |
+| --- | --- |
+| Entrée | Commencer la partie |
+| Flèches ou ZQSD | Se déplacer, aussi en diagonale |
+
+## Ajouter du contenu
+
+Il faut Tiled 1.10 ou plus récent (https://www.mapeditor.org). Les cartes sont dans
+`assets/maps`, les images dans `assets/sprites` et les types d'entités dans
+`assets/data/entities.json`.
+
+### Une carte
+
+1. Créer une carte avec des tuiles de 16 x 16 pixels et l'enregistrer dans `assets/maps`, par
+   exemple `forest.tmx`.
+2. Dessiner le décor. Une tuile bloque le passage si elle a la propriété `solid` (type bool)
+   cochée dans le tileset.
+3. Ajouter un calque d'objets `spawns`, avec un point nommé pour chaque endroit où le héros
+   peut arriver, par exemple `from_village`.
+4. Ajouter un calque d'objets `entities`, même vide, pour les monstres, les objets, les
+   personnages et les portails.
+5. Relier la carte : dans le calque `entities` du village, dessiner un rectangle avec la
+   *Class* `portal` et deux propriétés, `map` = `forest` et `spawn` = `from_village`.
+
+### Un monstre
+
+1. Ajouter un type dans `entities.json`, avec une virgule entre deux types :
+
+   ```json
+   "big_slime": {
+     "kind": "monster",
+     "sprite": "sprites/slime.png",
+     "width": 12,
+     "height": 12,
+     "hp": 5,
+     "speed": 40,
+     "move": "chase",
+     "range": 100
+   }
+   ```
+
+2. Dans Tiled, poser un point dans le calque `entities` et écrire `big_slime` dans sa *Class*.
+
+| `move` | Déplacement | Valeurs à donner |
+| --- | --- | --- |
+| `wander` | Se promène au hasard | `stepTime` (secondes) |
+| `chase` | Poursuit le héros | `range` (pixels) |
+| `patrol` | Fait des allers-retours | `direction` (`up`, `down`, `left`, `right`) et `distance` (pixels) |
+
+Une propriété ajoutée sur l'objet dans Tiled remplace la valeur du JSON pour cet objet
+seulement : avec `speed` = `80`, ce slime va deux fois plus vite que les autres.
+
+### Un objet
+
+C'est pareil, avec `"kind": "item"` et un effet :
+
+```json
+"big_coin": {
+  "kind": "item",
+  "sprite": "sprites/coin.png",
+  "width": 10,
+  "height": 10,
+  "effect": "coin",
+  "points": 50
+}
+```
+
+| `effect` | Effet | Valeur à donner |
+| --- | --- | --- |
+| `coin` | Augmente le score | `points` |
+| `heal` | Rend de la vie | `amount` |
+
+## Organisation du code
+
+Le code est dans `core/src/main/java/com/tilequest` et suit le modèle MVC :
+
+- **Modèle** : `world` (la partie et les cartes), `entity`, `move` et `item`
+- **Vue** : `view`
+- **Contrôleur** : `controller`
+- **Chargement** : `data` lit les cartes Tiled et `entities.json`
+
+## Tests
+
+Les tests utilisent JUnit 4 :
+
+```bash
+./gradlew test
+```
+
+Si rien ne s'affiche, tous les tests passent.
+
+## Crédits
+
+- Images : [Ninja Adventure](https://pixel-boy.itch.io/ninja-adventure-asset-pack) de
+  pixel-boy, sous licence CC0
+- [LibGDX](https://libgdx.com) pour le jeu et [Gson](https://github.com/google/gson) pour le JSON
