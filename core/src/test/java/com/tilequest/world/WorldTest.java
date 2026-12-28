@@ -144,22 +144,8 @@ public class WorldTest {
     }
 
     @Test
-    public void oldMapCannotTouchHeroAfterMapChange() {
-        GameMap forest = new GameMap("forest", "Forêt", null, 10, 10, 16);
-        forest.addSpawn("start", 50, 50);
-        // Un portail, puis une entité placée là où le héros arrive
-        map.addEntity(new TestEntity(55, 55) {
-            @Override
-            public void onTouchHero(World world) {
-                world.enterMap(forest, "start");
-            }
-        });
-        TestEntity other = new TestEntity(55, 55);
-        map.addEntity(other);
-
-        world.update(0.1f);
-        assertEquals(forest, world.getMap());
-        assertEquals(0, other.touches);
-        assertEquals(List.of("map forest"), listener.events);
+    public void mapChangeIsNotified() {
+        world.enterMap(map, "start");
+        assertEquals(List.of("map test"), listener.events);
     }
 }

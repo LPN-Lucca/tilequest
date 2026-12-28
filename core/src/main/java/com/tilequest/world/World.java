@@ -88,18 +88,13 @@ public class World {
 
     /** Fait avancer les entités de la carte et retire celles qui ont disparu. */
     private void updateEntities(float delta) {
-        GameMap currentMap = map;
-        for (Entity entity : currentMap.getEntities()) {
+        for (Entity entity : map.getEntities()) {
             entity.update(delta, this);
             if (entity.getBounds().overlaps(hero.getBounds())) {
                 entity.onTouchHero(this);
             }
-            // Le héros a changé de carte : les autres entités ne peuvent plus le toucher
-            if (map != currentMap) {
-                break;
-            }
         }
-        currentMap.getEntities().removeIf(Entity::isRemoved);
+        map.getEntities().removeIf(Entity::isRemoved);
     }
 
     /** Gagne la partie. */
