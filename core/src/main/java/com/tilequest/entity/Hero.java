@@ -13,6 +13,9 @@ public class Hero extends Creature {
     private float attackRange;
     private float attackCooldown;
 
+    // Temps pendant lequel il est intouchable après un coup, en secondes
+    private float invincibleTime;
+
     // Somme des directions demandées pendant l'image
     private final Vector2 wanted = new Vector2();
 
@@ -22,6 +25,9 @@ public class Hero extends Creature {
     // Coup demandé pendant l'image, et temps avant de pouvoir frapper à nouveau
     private boolean wantsAttack;
     private float attackWait;
+
+    // Temps restant avant de pouvoir être blessé à nouveau
+    private float invincibleLeft;
 
     /** Crée le héros. */
     public Hero(String type, String sprite, float x, float y, float width, float height, int maxHp, float speed) {
@@ -36,6 +42,14 @@ public class Hero extends Creature {
         attackDamage = damage;
         attackRange = range;
         attackCooldown = cooldown;
+    }
+
+    /** Donne la durée pendant laquelle il est intouchable après un coup. */
+    public void setInvincibleTime(float time) {
+        if (time < 0) {
+            throw new IllegalArgumentException("La durée ne peut pas être négative");
+        }
+        invincibleTime = time;
     }
 
     /** Ajoute une direction demandée au clavier : deux touches à la fois donnent une diagonale. */
@@ -70,9 +84,10 @@ public class Hero extends Creature {
         wantsAttack = true;
     }
 
-    /** Frappe si le joueur l'a demandé et si le coup précédent est fini. */
+    /** Fait passer le temps, puis frappe si le joueur l'a demandé et si le coup précédent est fini. */
     @Override
     protected void afterMove(float delta, World world) {
+        invincibleLeft = Math.max(0, invincibleLeft - delta);
         attackWait = Math.max(0, attackWait - delta);
         if (wantsAttack && !isAttacking()) {
             strike(world);
@@ -108,5 +123,21 @@ public class Hero extends Creature {
     /** Indique si le héros est en train de frapper. */
     public boolean isAttacking() {
         return attackWait > 0;
+    }
+
+    // Vie
+
+    /** Perd de la vie, puis devient intouchable un instant : sinon un contact ferait mal à chaque image. */
+    @Override
+    public void damage(int amount) {
+        if (!isInvincible()) {
+            super.damage(amount);
+            invincibleLeft = invincibleTime;
+        }
+    }
+
+    /** Indique si le héros vient d'être blessé et ne peut pas l'être à nouveau. */
+    public boolean isInvincible() {
+        return invincibleLeft > 0;
     }
 }

@@ -31,21 +31,22 @@ public class GameContent {
         factory.register("portal", GameContent::createPortal);
     }
 
-    /** Crée le héros avec ses valeurs et son attaque. */
+    /** Crée le héros avec ses valeurs de déplacement et de combat. */
     private static Hero createHero(EntityConfig config, float x, float y) {
         Hero hero = new Hero(config.getType(), config.getString("sprite"), x, y,
             config.getFloat("width"), config.getFloat("height"),
             config.getInt("hp"), config.getFloat("speed"));
         hero.setAttack(config.getInt("attackDamage"), config.getFloat("attackRange"),
             config.getFloat("attackCooldown"));
+        hero.setInvincibleTime(config.getFloat("invincibleTime"));
         return hero;
     }
 
-    /** Crée un monstre avec ses valeurs et son déplacement. */
+    /** Crée un monstre avec ses valeurs, son déplacement et ses dégâts. */
     private static Monster createMonster(EntityConfig config, float x, float y) {
         return new Monster(config.getType(), config.getString("sprite"), x, y,
             config.getFloat("width"), config.getFloat("height"),
-            config.getInt("hp"), config.getFloat("speed"), createMove(config));
+            config.getInt("hp"), config.getFloat("speed"), createMove(config), config.getInt("damage"));
     }
 
     /** Crée un personnage : ses répliques sont séparées par | dans la valeur "lines". */

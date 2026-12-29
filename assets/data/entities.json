@@ -8,7 +8,8 @@
     "speed": 80,
     "attackDamage": 1,
     "attackRange": 14,
-    "attackCooldown": 0.4
+    "attackCooldown": 0.4,
+    "invincibleTime": 1
   },
   "slime": {
     "kind": "monster",
@@ -17,6 +18,7 @@
     "height": 12,
     "hp": 2,
     "speed": 25,
+    "damage": 1,
     "move": "wander",
     "stepTime": 1.5
   },
@@ -27,6 +29,7 @@
     "height": 12,
     "hp": 3,
     "speed": 45,
+    "damage": 2,
     "move": "chase",
     "range": 80
   },
@@ -37,6 +40,7 @@
     "height": 12,
     "hp": 1,
     "speed": 50,
+    "damage": 1,
     "move": "patrol",
     "direction": "right",
     "distance": 64

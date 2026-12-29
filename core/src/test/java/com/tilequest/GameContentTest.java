@@ -16,7 +16,8 @@ public class GameContentTest {
     public void heroIsCreatedWithJsonValues() {
         EntityFactory factory = new EntityFactory(new EntityCatalog("{ \"hero\": { \"kind\": \"hero\","
             + " \"sprite\": \"hero.png\", \"width\": 12, \"height\": 14, \"hp\": 6, \"speed\": 80,"
-            + " \"attackDamage\": 1, \"attackRange\": 14, \"attackCooldown\": 0.4 } }"));
+            + " \"attackDamage\": 1, \"attackRange\": 14, \"attackCooldown\": 0.4,"
+            + " \"invincibleTime\": 1 } }"));
         GameContent.registerAll(factory);
 
         Hero hero = (Hero) factory.create("hero", 5, 7, Map.of());

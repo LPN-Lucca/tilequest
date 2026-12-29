@@ -94,7 +94,7 @@ public class MoveStrategyTest {
 
     /** Ajoute sur la carte un monstre de 12 x 12 pixels, à 50 pixels par seconde. */
     private Monster addMonster(float x, float y, MoveStrategy move) {
-        Monster monster = new Monster("slime", null, x, y, 12, 12, 2, 50, move);
+        Monster monster = new Monster("slime", null, x, y, 12, 12, 2, 50, move, 0);
         map.addEntity(monster);
         return monster;
     }

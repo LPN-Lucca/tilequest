@@ -84,7 +84,7 @@ public class HeroAttackTest {
 
     /** Ajoute un monstre de 12 x 12 pixels, avec 2 points de vie, qui reste sur place. */
     private Monster addMonster(float x, float y) {
-        Monster monster = new Monster("slime", null, x, y, 12, 12, 2, 50, new ChaseMove(1));
+        Monster monster = new Monster("slime", null, x, y, 12, 12, 2, 50, new ChaseMove(1), 1);
         map.addEntity(monster);
         return monster;
     }

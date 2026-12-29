@@ -77,12 +77,15 @@ Il faut Tiled 1.10 ou plus récent (https://www.mapeditor.org). Les cartes sont 
      "height": 12,
      "hp": 5,
      "speed": 40,
+     "damage": 1,
      "move": "chase",
      "range": 100
    }
    ```
 
 2. Dans Tiled, poser un point dans le calque `entities` et écrire `big_slime` dans sa *Class*.
+
+`damage` est la vie que le monstre retire au héros quand il le touche.
 
 | `move` | Déplacement | Valeurs à donner |
 | --- | --- | --- |
