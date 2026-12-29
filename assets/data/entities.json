@@ -19,6 +19,7 @@
     "hp": 2,
     "speed": 25,
     "damage": 1,
+    "recoil": 10,
     "move": "wander",
     "stepTime": 1.5
   },
@@ -30,6 +31,7 @@
     "hp": 3,
     "speed": 45,
     "damage": 2,
+    "recoil": 14,
     "move": "chase",
     "range": 80
   },
@@ -41,6 +43,7 @@
     "hp": 1,
     "speed": 50,
     "damage": 1,
+    "recoil": 10,
     "move": "patrol",
     "direction": "right",
     "distance": 64

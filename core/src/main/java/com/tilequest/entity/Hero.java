@@ -101,7 +101,7 @@ public class Hero extends Creature {
         Rectangle area = getAttackArea();
         for (Entity entity : world.getMap().getEntities()) {
             if (area.overlaps(entity.getBounds())) {
-                entity.onAttacked(attackDamage);
+                entity.onAttacked(attackDamage, world);
             }
         }
     }

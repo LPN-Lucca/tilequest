@@ -78,6 +78,7 @@ Il faut Tiled 1.10 ou plus récent (https://www.mapeditor.org). Les cartes sont 
      "hp": 5,
      "speed": 40,
      "damage": 1,
+     "recoil": 10,
      "move": "chase",
      "range": 100
    }
@@ -85,7 +86,8 @@ Il faut Tiled 1.10 ou plus récent (https://www.mapeditor.org). Les cartes sont 
 
 2. Dans Tiled, poser un point dans le calque `entities` et écrire `big_slime` dans sa *Class*.
 
-`damage` est la vie que le monstre retire au héros quand il le touche.
+`damage` est la vie que le monstre retire au héros quand il le touche, et `recoil` son recul
+en pixels quand le héros le frappe (0 pour un monstre qui ne bouge pas).
 
 | `move` | Déplacement | Valeurs à donner |
 | --- | --- | --- |

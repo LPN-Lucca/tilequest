@@ -2,6 +2,7 @@ package com.tilequest.entity;
 
 import com.badlogic.gdx.math.Vector2;
 import com.tilequest.move.MoveStrategy;
+import com.tilequest.world.Direction;
 import com.tilequest.world.World;
 
 /** Un monstre : sa façon de bouger est donnée par une MoveStrategy (patron Strategy). */
@@ -11,6 +12,9 @@ public class Monster extends Creature {
 
     // Vie retirée au héros à chaque contact
     private final int contactDamage;
+
+    // Recul quand le héros le frappe, en pixels
+    private int recoil;
 
     /** Crée un monstre avec sa façon de se déplacer et ses dégâts. */
     public Monster(String type, String sprite, float x, float y, float width, float height, int maxHp, float speed,
@@ -24,6 +28,14 @@ public class Monster extends Creature {
         }
         this.move = move;
         this.contactDamage = contactDamage;
+    }
+
+    /** Donne son recul quand le héros le frappe. */
+    public void setRecoil(int recoil) {
+        if (recoil < 0) {
+            throw new IllegalArgumentException("Le recul ne peut pas être négatif");
+        }
+        this.recoil = recoil;
     }
 
     /** Laisse la stratégie choisir la direction. */
@@ -40,12 +52,23 @@ public class Monster extends Creature {
         }
     }
 
-    /** Perd de la vie, et disparaît de la carte s'il n'en a plus. */
+    /** Perd de la vie et recule, ou disparaît de la carte s'il n'a plus de vie. */
     @Override
-    public void onAttacked(int amount) {
+    public void onAttacked(int amount, World world) {
         damage(amount);
         if (isDead()) {
             remove();
+        } else {
+            stepBack(world);
+        }
+    }
+
+    /** Recule dans la direction où le héros regarde. */
+    private void stepBack(World world) {
+        Direction direction = world.getHero().getFacing();
+        // Un pixel à la fois, pour s'arrêter juste contre les murs
+        for (int i = 0; i < recoil; i++) {
+            move(direction.getDx(), direction.getDy(), world);
         }
     }
 }

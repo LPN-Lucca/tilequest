@@ -58,7 +58,7 @@ public abstract class Creature extends Entity {
     }
 
     /** Avance de (dx, dy) pixels, sauf si une tuile solide bloque le passage. */
-    private void move(float dx, float dy, World world) {
+    protected void move(float dx, float dy, World world) {
         Rectangle next = new Rectangle(bounds.x + dx, bounds.y + dy, bounds.width, bounds.height);
         if (!world.isSolid(next)) {
             bounds.setPosition(next.x, next.y);

@@ -82,6 +82,24 @@ public class HeroAttackTest {
         assertTrue(map.getEntities().isEmpty());
     }
 
+    @Test
+    public void monsterStepsBackWhenHit() {
+        Monster monster = addMonster(50, 36);
+        monster.setRecoil(10);
+        attack();
+        assertEquals(26, monster.getBounds().y, 0.01f);
+    }
+
+    @Test
+    public void monsterStopsAgainstWall() {
+        // Mur sous le monstre, jusqu'à y = 32
+        map.setSolid(3, 1);
+        Monster monster = addMonster(50, 36);
+        monster.setRecoil(10);
+        attack();
+        assertEquals(32, monster.getBounds().y, 0.01f);
+    }
+
     /** Ajoute un monstre de 12 x 12 pixels, avec 2 points de vie, qui reste sur place. */
     private Monster addMonster(float x, float y) {
         Monster monster = new Monster("slime", null, x, y, 12, 12, 2, 50, new ChaseMove(1), 1);

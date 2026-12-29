@@ -35,7 +35,7 @@ public abstract class Entity {
     }
 
     /** Réagit quand le héros frappe l'entité. Ne fait rien par défaut. */
-    public void onAttacked(int amount) {
+    public void onAttacked(int amount, World world) {
     }
 
     /** Place le coin bas-gauche de l'entité en (x, y). */

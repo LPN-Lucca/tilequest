@@ -42,11 +42,13 @@ public class GameContent {
         return hero;
     }
 
-    /** Crée un monstre avec ses valeurs, son déplacement et ses dégâts. */
+    /** Crée un monstre avec ses valeurs, son déplacement et ses valeurs de combat. */
     private static Monster createMonster(EntityConfig config, float x, float y) {
-        return new Monster(config.getType(), config.getString("sprite"), x, y,
+        Monster monster = new Monster(config.getType(), config.getString("sprite"), x, y,
             config.getFloat("width"), config.getFloat("height"),
             config.getInt("hp"), config.getFloat("speed"), createMove(config), config.getInt("damage"));
+        monster.setRecoil(config.getInt("recoil"));
+        return monster;
     }
 
     /** Crée un personnage : ses répliques sont séparées par | dans la valeur "lines". */
