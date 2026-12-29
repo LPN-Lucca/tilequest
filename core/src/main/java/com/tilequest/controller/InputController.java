@@ -18,7 +18,7 @@ public class InputController {
         this.hero = hero;
     }
 
-    /** Envoie au héros les directions des touches enfoncées et la touche pour parler. */
+    /** Envoie au héros les directions des touches enfoncées, et les touches pour parler et frapper. */
     public void update() {
         // Flèches, ou ZQSD : LibGDX nomme les touches comme sur un clavier QWERTY (W = Z, A = Q)
         if (isPressed(Keys.UP, Keys.W)) {
@@ -36,6 +36,11 @@ public class InputController {
 
         // E pour parler : un seul appui = une seule réplique
         hero.setInteracting(Gdx.input.isKeyJustPressed(Keys.E));
+
+        // Espace pour frapper : un seul appui = un seul coup
+        if (Gdx.input.isKeyJustPressed(Keys.SPACE)) {
+            hero.attack();
+        }
     }
 
     /** Indique si l'une des deux touches est enfoncée. */

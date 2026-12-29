@@ -43,6 +43,8 @@ Pour compiler sans lancer le jeu : `./gradlew build` (Windows : `gradlew.bat bui
 | --- | --- |
 | Entrée | Commencer la partie |
 | Flèches ou ZQSD | Se déplacer, aussi en diagonale |
+| Espace | Frapper devant soi |
+| E | Parler à un personnage, puis passer à la réplique suivante |
 
 ## Ajouter du contenu
 

@@ -5,7 +5,10 @@
     "width": 12,
     "height": 12,
     "hp": 6,
-    "speed": 80
+    "speed": 80,
+    "attackDamage": 1,
+    "attackRange": 14,
+    "attackCooldown": 0.4
   },
   "slime": {
     "kind": "monster",

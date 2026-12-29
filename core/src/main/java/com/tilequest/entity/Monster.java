@@ -24,4 +24,13 @@ public class Monster extends Creature {
     protected Vector2 chooseDirection(float delta, World world) {
         return move.chooseDirection(this, delta, world);
     }
+
+    /** Perd de la vie, et disparaît de la carte s'il n'en a plus. */
+    @Override
+    public void onAttacked(int amount) {
+        damage(amount);
+        if (isDead()) {
+            remove();
+        }
+    }
 }
