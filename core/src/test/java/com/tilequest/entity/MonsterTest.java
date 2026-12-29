@@ -19,7 +19,7 @@ public class MonsterTest {
     @Before
     public void setUp() {
         factory = new EntityFactory(new EntityCatalog("{ \"slime\": { \"kind\": \"monster\","
-            + " \"sprite\": \"slime.png\", \"width\": 12, \"height\": 12, \"hp\": 2, \"speed\": 25, \"damage\": 1, \"recoil\": 10,"
+            + " \"sprite\": \"slime.png\", \"width\": 12, \"height\": 12, \"hp\": 2, \"speed\": 25, \"damage\": 1, \"recoil\": 10, \"points\": 10,"
             + " \"move\": \"wander\", \"stepTime\": 1.5 } }"));
         GameContent.registerAll(factory);
     }

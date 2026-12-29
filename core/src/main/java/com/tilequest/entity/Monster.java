@@ -16,6 +16,9 @@ public class Monster extends Creature {
     // Recul quand le héros le frappe, en pixels
     private int recoil;
 
+    // Points gagnés par le joueur quand il meurt
+    private int points;
+
     /** Crée un monstre avec sa façon de se déplacer et ses dégâts. */
     public Monster(String type, String sprite, float x, float y, float width, float height, int maxHp, float speed,
                    MoveStrategy move, int contactDamage) {
@@ -38,6 +41,14 @@ public class Monster extends Creature {
         this.recoil = recoil;
     }
 
+    /** Donne les points qu'il rapporte. */
+    public void setPoints(int points) {
+        if (points < 0) {
+            throw new IllegalArgumentException("Les points ne peuvent pas être négatifs");
+        }
+        this.points = points;
+    }
+
     /** Laisse la stratégie choisir la direction. */
     @Override
     protected Vector2 chooseDirection(float delta, World world) {
@@ -52,11 +63,12 @@ public class Monster extends Creature {
         }
     }
 
-    /** Perd de la vie et recule, ou disparaît de la carte s'il n'a plus de vie. */
+    /** Perd de la vie et recule, ou rapporte ses points et disparaît s'il n'a plus de vie. */
     @Override
     public void onAttacked(int amount, World world) {
         damage(amount);
         if (isDead()) {
+            world.addScore(points);
             remove();
         } else {
             stepBack(world);

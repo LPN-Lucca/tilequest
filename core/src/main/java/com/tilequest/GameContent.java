@@ -48,6 +48,7 @@ public class GameContent {
             config.getFloat("width"), config.getFloat("height"),
             config.getInt("hp"), config.getFloat("speed"), createMove(config), config.getInt("damage"));
         monster.setRecoil(config.getInt("recoil"));
+        monster.setPoints(config.getInt("points"));
         return monster;
     }
 

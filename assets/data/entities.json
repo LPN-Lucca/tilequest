@@ -20,6 +20,7 @@
     "speed": 25,
     "damage": 1,
     "recoil": 10,
+    "points": 10,
     "move": "wander",
     "stepTime": 1.5
   },
@@ -32,6 +33,7 @@
     "speed": 45,
     "damage": 2,
     "recoil": 14,
+    "points": 30,
     "move": "chase",
     "range": 80
   },
@@ -44,6 +46,7 @@
     "speed": 50,
     "damage": 1,
     "recoil": 10,
+    "points": 10,
     "move": "patrol",
     "direction": "right",
     "distance": 64
