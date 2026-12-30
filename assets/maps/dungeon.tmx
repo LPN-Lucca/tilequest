@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.10.2" orientation="orthogonal" renderorder="right-down" width="40" height="26" tilewidth="16" tileheight="16" infinite="0" nextlayerid="5" nextobjectid="3">
+<map version="1.10" tiledversion="1.10.2" orientation="orthogonal" renderorder="right-down" width="40" height="26" tilewidth="16" tileheight="16" infinite="0" nextlayerid="5" nextobjectid="20">
  <properties>
   <property name="music" value="sounds/dungeon.ogg"/>
   <property name="name" value="Donjon"/>
@@ -79,6 +79,57 @@
     <property name="map" value="forest"/>
     <property name="spawn" value="from_dungeon"/>
    </properties>
+  </object>
+  <object id="3" type="skeleton" x="306" y="318">
+   <point/>
+  </object>
+  <object id="4" type="ghost" x="530" y="334">
+   <point/>
+  </object>
+  <object id="5" type="spider" x="322" y="254">
+   <point/>
+  </object>
+  <object id="6" type="knight" x="370" y="158">
+   <point/>
+  </object>
+  <object id="7" type="coin" x="130" y="366">
+   <point/>
+  </object>
+  <object id="8" type="coin" x="482" y="366">
+   <point/>
+  </object>
+  <object id="9" type="coin" x="514" y="366">
+   <point/>
+  </object>
+  <object id="10" type="coin" x="546" y="366">
+   <point/>
+  </object>
+  <object id="11" type="coin" x="578" y="366">
+   <point/>
+  </object>
+  <object id="12" type="coin" x="66" y="190">
+   <point/>
+  </object>
+  <object id="13" type="coin" x="98" y="206">
+   <point/>
+  </object>
+  <object id="14" type="coin" x="130" y="190">
+   <point/>
+  </object>
+  <object id="15" type="coin" x="258" y="142">
+   <point/>
+  </object>
+  <object id="16" type="coin" x="370" y="142">
+   <point/>
+  </object>
+  <object id="17" type="potion" x="578" y="334">
+   <point/>
+  </object>
+  <object id="18" type="potion" x="98" y="142">
+   <point/>
+  </object>
+  <object id="19" type="potion" x="258" y="190">
+   <point/>
   </object>
  </objectgroup>
 </map>
