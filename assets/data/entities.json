@@ -64,6 +64,46 @@
     "direction": "right",
     "distance": 64
   },
+  "spider": {
+    "kind": "monster",
+    "sprite": "sprites/spider.png",
+    "width": 12,
+    "height": 12,
+    "hp": 2,
+    "speed": 40,
+    "damage": 1,
+    "recoil": 10,
+    "points": 20,
+    "move": "patrol",
+    "direction": "up",
+    "distance": 48
+  },
+  "ghost": {
+    "kind": "monster",
+    "sprite": "sprites/ghost.png",
+    "width": 12,
+    "height": 12,
+    "hp": 2,
+    "speed": 30,
+    "damage": 1,
+    "recoil": 14,
+    "points": 20,
+    "move": "chase",
+    "range": 120
+  },
+  "boss": {
+    "kind": "monster",
+    "sprite": "sprites/boss.png",
+    "width": 12,
+    "height": 12,
+    "hp": 10,
+    "speed": 55,
+    "damage": 2,
+    "recoil": 0,
+    "points": 200,
+    "move": "guard",
+    "range": 70
+  },
   "villager": {
     "kind": "npc",
     "sprite": "sprites/villager.png",
