@@ -28,6 +28,13 @@ public class HudTest {
     }
 
     @Test
+    public void shurikenShowsItsKeyOrTheTimeLeft() {
+        assertEquals("F", Hud.chooseShurikenText(0));
+        assertEquals("20 s", Hud.chooseShurikenText(19.6f));
+        assertEquals("1 s", Hud.chooseShurikenText(0.2f));
+    }
+
+    @Test
     public void allHeartsAreEmptyWithoutHealth() {
         assertEquals(Hud.EMPTY, Hud.chooseHeart(0, 0));
         assertEquals(Hud.EMPTY, Hud.chooseHeart(0, 2));

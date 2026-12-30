@@ -1,6 +1,7 @@
 package com.tilequest.entity;
 
 import com.tilequest.move.ChaseMove;
+import com.tilequest.world.Direction;
 import com.tilequest.world.GameMap;
 import com.tilequest.world.GameStatus;
 import com.tilequest.world.World;
@@ -71,6 +72,18 @@ public class MonsterContactTest {
     }
 
     @Test
+    public void monsterTurnsToTheHeroItHits() {
+        Monster monster = addMonster(55, 2);
+        world.update(0.1f);
+        assertEquals(Direction.LEFT, monster.getFacing());
+        assertEquals(0, monster.getTimeSinceHit(), 0.01f);
+
+        // Le héros est intouchable : pas de nouveau coup
+        world.update(0.1f);
+        assertEquals(0.1f, monster.getTimeSinceHit(), 0.01f);
+    }
+
+    @Test
     public void gameIsLostWhenHeroHasNoHpLeft() {
         addMonster(55, 6);
         world.update(0.1f);
@@ -78,7 +91,9 @@ public class MonsterContactTest {
     }
 
     /** Ajoute à la hauteur du héros un monstre qui n'a qu'un point de vie. */
-    private void addMonster(float x, int contactDamage) {
-        map.addEntity(new Monster("slime", null, x, 50, 12, 12, 1, 50, new ChaseMove(1), contactDamage));
+    private Monster addMonster(float x, int contactDamage) {
+        Monster monster = new Monster("slime", null, x, 50, 12, 12, 1, 50, new ChaseMove(1), contactDamage);
+        map.addEntity(monster);
+        return monster;
     }
 }

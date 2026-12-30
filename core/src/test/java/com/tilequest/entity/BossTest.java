@@ -58,7 +58,8 @@ public class BossTest {
     @Test
     public void bossDiesLikeAMonster() {
         boss.onAttacked(8, world);
-        assertTrue(boss.isRemoved());
         assertEquals(200, world.getScore());
+        world.update(0.3f);
+        assertTrue(boss.isRemoved());
     }
 }

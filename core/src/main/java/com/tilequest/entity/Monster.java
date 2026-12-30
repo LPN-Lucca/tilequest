@@ -8,6 +8,9 @@ import com.tilequest.world.World;
 /** Un monstre : sa façon de bouger est donnée par une MoveStrategy (patron Strategy). */
 public class Monster extends Creature {
 
+    // Temps pendant lequel il reste sur la carte après sa mort, pour qu'on voie le dernier coup
+    private static final float DEATH_TIME = 0.3f;
+
     private final MoveStrategy move;
 
     // Vie retirée au héros à chaque contact
@@ -18,6 +21,12 @@ public class Monster extends Creature {
 
     // Points gagnés par le joueur quand il meurt
     private int points;
+
+    // Temps écoulé depuis qu'il a blessé le héros, en secondes (très grand s'il ne l'a jamais fait)
+    private float timeSinceHit = Float.MAX_VALUE;
+
+    // Temps écoulé depuis que le héros l'a blessé, en secondes
+    private float timeSinceHurt = Float.MAX_VALUE;
 
     /** Crée un monstre avec sa façon de se déplacer et ses dégâts. */
     public Monster(String type, String sprite, float x, float y, float width, float height, int maxHp, float speed,
@@ -49,27 +58,53 @@ public class Monster extends Creature {
         this.points = points;
     }
 
-    /** Laisse la stratégie choisir la direction. */
+    /** Laisse la stratégie choisir la direction. Un monstre mort ne bouge plus. */
     @Override
     protected Vector2 chooseDirection(float delta, World world) {
-        return move.chooseDirection(this, delta, world);
+        return isDead() ? new Vector2() : move.chooseDirection(this, delta, world);
     }
 
-    /** Blesse le héros, sauf si le monstre vient de mourir. */
+    /** Fait passer le temps depuis les derniers coups, et retire le monstre peu après sa mort. */
     @Override
-    public void onTouchHero(World world) {
-        if (!isDead()) {
-            world.getHero().damage(contactDamage);
+    protected void afterMove(float delta, World world) {
+        timeSinceHit += delta;
+        timeSinceHurt += delta;
+        if (isDead() && timeSinceHurt >= DEATH_TIME) {
+            remove();
         }
     }
 
-    /** Perd de la vie et recule, ou rapporte ses points et disparaît s'il n'a plus de vie. */
+    /** Se tourne vers le héros et le blesse, sauf si le monstre vient de mourir ou si le héros est intouchable. */
+    @Override
+    public void onTouchHero(World world) {
+        Hero hero = world.getHero();
+        if (isDead() || hero.isInvincible()) {
+            return;
+        }
+        Vector2 center = bounds.getCenter(new Vector2());
+        facing = Direction.fromVector(hero.getBounds().getCenter(new Vector2()).sub(center));
+        hero.damage(contactDamage);
+        timeSinceHit = 0;
+    }
+
+    public float getTimeSinceHit() {
+        return timeSinceHit;
+    }
+
+    public float getTimeSinceHurt() {
+        return timeSinceHurt;
+    }
+
+    /** Perd de la vie et recule, ou rapporte ses points s'il n'a plus de vie. */
     @Override
     public void onAttacked(int amount, World world) {
+        if (isDead()) {
+            return;
+        }
         damage(amount);
+        timeSinceHurt = 0;
         if (isDead()) {
             world.addScore(points);
-            remove();
         } else {
             stepBack(world);
         }

@@ -72,6 +72,16 @@ public class HeroAttackTest {
     }
 
     @Test
+    public void attackProgressGoesFromStartToEnd() {
+        attack();
+        assertEquals(0, hero.getAttackProgress(), 0.01f);
+        world.update(0.2f);
+        assertEquals(0.5f, hero.getAttackProgress(), 0.01f);
+        world.update(0.3f);
+        assertEquals(1, hero.getAttackProgress(), 0.01f);
+    }
+
+    @Test
     public void monsterWithoutHpLeavesTheMap() {
         Monster monster = addMonster(50, 30);
         attack();
@@ -79,6 +89,10 @@ public class HeroAttackTest {
         assertFalse(hero.isAttacking());
         attack();
         assertTrue(monster.isDead());
+        assertEquals(1, map.getEntities().size());
+
+        // Il disparaît juste après, le temps de voir le coup
+        world.update(0.3f);
         assertTrue(map.getEntities().isEmpty());
     }
 
@@ -98,6 +112,16 @@ public class HeroAttackTest {
         monster.setRecoil(10);
         attack();
         assertEquals(32, monster.getBounds().y, 0.01f);
+    }
+
+    @Test
+    public void deadMonsterCannotBeHitAgain() {
+        Monster monster = addMonster(50, 36);
+        monster.setPoints(30);
+        monster.onAttacked(2, world);
+        monster.onAttacked(2, world);
+        assertEquals(30, world.getScore());
+        assertEquals(0, monster.getTimeSinceHurt(), 0.01f);
     }
 
     @Test

@@ -46,7 +46,10 @@ public class Boss extends Monster {
     /** Change de stratégie quand il est enragé (patron Strategy). */
     @Override
     protected Vector2 chooseDirection(float delta, World world) {
-        return enraged ? rageMove.chooseDirection(this, delta, world) : super.chooseDirection(delta, world);
+        if (enraged && !isDead()) {
+            return rageMove.chooseDirection(this, delta, world);
+        }
+        return super.chooseDirection(delta, world);
     }
 
     /** Renvoie l'image à dessiner, différente quand il est enragé. */

@@ -9,6 +9,14 @@
     "attackDamage": 1,
     "attackRange": 14,
     "attackCooldown": 0.4,
+    "throwSprite": "sprites/shuriken.png",
+    "throwDamage": 3,
+    "throwSpeed": 160,
+    "throwRange": 160,
+    "throwCooldown": 20,
+    "dashSpeed": 240,
+    "dashTime": 0.15,
+    "dashCooldown": 1.5,
     "invincibleTime": 1
   },
   "slime": {

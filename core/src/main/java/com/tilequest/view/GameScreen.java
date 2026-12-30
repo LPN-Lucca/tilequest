@@ -69,6 +69,7 @@ public class GameScreen extends ScreenAdapter implements GameListener {
             entityRenderer.draw(batch, entity);
         }
         entityRenderer.draw(batch, world.getHero());
+        entityRenderer.drawHits(batch, world.getMap().getEntities(), world.getHero());
         batch.end();
 
         // Vie et score, par-dessus tout le reste

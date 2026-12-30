@@ -6,8 +6,12 @@ import com.badlogic.gdx.math.Rectangle;
 import com.tilequest.entity.Creature;
 import com.tilequest.entity.Entity;
 import com.tilequest.entity.Hero;
+import com.tilequest.entity.Monster;
 import com.tilequest.entity.Npc;
+import com.tilequest.entity.Projectile;
 import com.tilequest.world.Direction;
+
+import java.util.List;
 
 /** Dessine les entités : marche, coup du héros et clignotement quand il est blessé. */
 public class EntityRenderer {
@@ -22,6 +26,10 @@ public class EntityRenderer {
     // Ligne de l'image où le héros frappe
     private static final int ATTACK_ROW = 4;
 
+    // Rotation du shuriken : 2 images, l'une à côté de l'autre
+    private static final int SPIN_FRAMES = 2;
+    private static final float SPIN_DURATION = 0.05f;
+
     // Durée entre deux clignotements du héros blessé, en secondes
     private static final float BLINK_DURATION = 0.1f;
 
@@ -29,6 +37,7 @@ public class EntityRenderer {
     private static final String BUBBLE_SPRITE = "sprites/talk.png";
 
     private final SpriteCache sprites = new SpriteCache();
+    private final AttackRenderer attackRenderer = new AttackRenderer();
 
     // Temps écoulé depuis le début, en secondes
     private float time;
@@ -53,6 +62,10 @@ public class EntityRenderer {
             row = chooseRow(creature.isMoving(), time);
         }
 
+        if (entity instanceof Projectile) {
+            column = (int) (time / SPIN_DURATION) % SPIN_FRAMES;
+        }
+
         if (entity instanceof Hero) {
             Hero hero = (Hero) entity;
             if (isHidden(hero.isInvincible(), time)) {
@@ -61,6 +74,10 @@ public class EntityRenderer {
             if (hero.isAttacking()) {
                 row = ATTACK_ROW;
             }
+            // Vu de dos, le sabre est caché derrière le héros
+            if (hero.getFacing() == Direction.UP) {
+                attackRenderer.drawSword(batch, hero);
+            }
         }
 
         Rectangle bounds = entity.getBounds();
@@ -68,9 +85,23 @@ public class EntityRenderer {
         batch.draw(sprites.get(entity.getSprite()), x, bounds.y,
             column * FRAME_SIZE, row * FRAME_SIZE, FRAME_SIZE, FRAME_SIZE);
 
+        if (entity instanceof Hero && ((Hero) entity).getFacing() != Direction.UP) {
+            attackRenderer.drawSword(batch, (Hero) entity);
+        }
+
         if (hasBubble(entity)) {
             Texture bubble = sprites.get(BUBBLE_SPRITE);
             batch.draw(bubble, bounds.x + (bounds.width - bubble.getWidth()) / 2, bounds.y + FRAME_SIZE);
+        }
+    }
+
+    /** Dessine les coups reçus par le héros et par les monstres, à appeler en dernier pour les voir par-dessus. */
+    public void drawHits(SpriteBatch batch, List<Entity> entities, Hero hero) {
+        for (Entity entity : entities) {
+            if (entity instanceof Monster) {
+                attackRenderer.drawHit(batch, (Monster) entity, hero);
+                attackRenderer.drawImpact(batch, (Monster) entity);
+            }
         }
     }
 
@@ -106,5 +137,6 @@ public class EntityRenderer {
     /** Libère les images. */
     public void dispose() {
         sprites.dispose();
+        attackRenderer.dispose();
     }
 }

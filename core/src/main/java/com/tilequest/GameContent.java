@@ -41,6 +41,9 @@ public class GameContent {
             config.getInt("hp"), config.getFloat("speed"));
         hero.setAttack(config.getInt("attackDamage"), config.getFloat("attackRange"),
             config.getFloat("attackCooldown"));
+        hero.setThrow(config.getString("throwSprite"), config.getInt("throwDamage"), config.getFloat("throwSpeed"),
+            config.getFloat("throwRange"), config.getFloat("throwCooldown"));
+        hero.setDash(config.getFloat("dashSpeed"), config.getFloat("dashTime"), config.getFloat("dashCooldown"));
         hero.setInvincibleTime(config.getFloat("invincibleTime"));
         return hero;
     }

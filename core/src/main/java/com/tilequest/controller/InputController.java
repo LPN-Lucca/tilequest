@@ -18,7 +18,7 @@ public class InputController {
         this.hero = hero;
     }
 
-    /** Envoie au héros les directions des touches enfoncées, et les touches pour parler et frapper. */
+    /** Envoie au héros les directions des touches enfoncées, et les touches pour parler, attaquer et foncer. */
     public void update() {
         // Flèches, ou ZQSD : LibGDX nomme les touches comme sur un clavier QWERTY (W = Z, A = Q)
         if (isPressed(Keys.UP, Keys.W)) {
@@ -40,6 +40,16 @@ public class InputController {
         // Espace pour frapper : un seul appui = un seul coup
         if (Gdx.input.isKeyJustPressed(Keys.SPACE)) {
             hero.attack();
+        }
+
+        // F pour lancer un shuriken, s'il est rechargé
+        if (Gdx.input.isKeyJustPressed(Keys.F)) {
+            hero.throwShuriken();
+        }
+
+        // C pour foncer et éviter un coup
+        if (Gdx.input.isKeyJustPressed(Keys.C)) {
+            hero.dash();
         }
     }
 
