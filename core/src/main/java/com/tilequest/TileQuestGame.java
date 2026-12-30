@@ -8,9 +8,12 @@ import com.tilequest.data.EntityCatalog;
 import com.tilequest.data.EntityFactory;
 import com.tilequest.data.MapLoader;
 import com.tilequest.entity.Hero;
+import com.tilequest.view.EndScreen;
 import com.tilequest.view.GameScreen;
+import com.tilequest.view.SoundPlayer;
 import com.tilequest.view.TitleScreen;
 import com.tilequest.world.GameMap;
+import com.tilequest.world.GameStatus;
 import com.tilequest.world.World;
 
 import java.util.Map;
@@ -23,6 +26,7 @@ public class TileQuestGame extends Game {
 
     private EntityFactory factory;
     private MapLoader mapLoader;
+    private SoundPlayer soundPlayer;
     private World world;
     private InputController input;
 
@@ -32,6 +36,7 @@ public class TileQuestGame extends Game {
         factory = new EntityFactory(new EntityCatalog(Gdx.files.internal("data/entities.json").readString("UTF-8")));
         GameContent.registerAll(factory);
         mapLoader = new MapLoader(factory);
+        soundPlayer = new SoundPlayer();
         setScreen(new TitleScreen(this::startGame));
     }
 
@@ -46,11 +51,24 @@ public class TileQuestGame extends Game {
         Hero hero = (Hero) factory.create("hero", 0, 0, Map.of());
 
         world = new World(hero);
+        // Avant d'entrer sur la carte, pour lancer sa musique
+        world.addListener(soundPlayer);
         world.enterMap(map, "start");
         input = new InputController(hero);
+        changeScreen(new GameScreen(world, mapLoader));
+    }
 
+    /** Affiche le résultat de la partie. La touche Entrée en relance une. */
+    private void endGame() {
+        boolean won = world.getStatus() == GameStatus.WON;
+        changeScreen(new EndScreen(won, world.getScore(), this::startGame));
+        world = null;
+    }
+
+    /** Remplace l'écran affiché et libère l'ancien. */
+    private void changeScreen(Screen newScreen) {
         Screen oldScreen = getScreen();
-        setScreen(new GameScreen(world, mapLoader));
+        setScreen(newScreen);
         oldScreen.dispose();
     }
 
@@ -64,12 +82,14 @@ public class TileQuestGame extends Game {
         super.render();
     }
 
-    /** Lit le clavier, fait avancer la partie, puis change de carte si un portail le demande. */
+    /** Lit le clavier, fait avancer la partie, puis change de carte ou termine si besoin. */
     private void updateGame() {
         input.update();
         // Si le jeu se fige un instant, personne ne doit sauter par-dessus un mur
         world.update(Math.min(Gdx.graphics.getDeltaTime(), MAX_DELTA));
-        if (world.getNextMapId() != null) {
+        if (world.getStatus() != GameStatus.PLAYING) {
+            endGame();
+        } else if (world.getNextMapId() != null) {
             changeMap();
         }
     }
@@ -84,5 +104,6 @@ public class TileQuestGame extends Game {
     public void dispose() {
         getScreen().dispose();
         mapLoader.dispose();
+        soundPlayer.dispose();
     }
 }

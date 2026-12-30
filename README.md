@@ -141,6 +141,6 @@ Si rien ne s'affiche, tous les tests passent.
 
 ## Crédits
 
-- Images : [Ninja Adventure](https://pixel-boy.itch.io/ninja-adventure-asset-pack) de
+- Images et sons : [Ninja Adventure](https://pixel-boy.itch.io/ninja-adventure-asset-pack) de
   pixel-boy, sous licence CC0
 - [LibGDX](https://libgdx.com) pour le jeu et [Gson](https://github.com/google/gson) pour le JSON
