@@ -100,6 +100,12 @@ en pixels quand le héros le frappe (0 pour un monstre qui ne bouge pas). `point
 Une propriété ajoutée sur l'objet dans Tiled remplace la valeur du JSON pour cet objet
 seulement : avec `speed` = `80`, ce slime va deux fois plus vite que les autres.
 
+### Un boss
+
+C'est un monstre avec `"kind": "boss"` et quatre valeurs en plus. Quand il ne lui reste que
+`rageHp` points de vie, il devient enragé : il prend l'image `rageSprite` et la vitesse
+`rageSpeed`, et poursuit le héros jusqu'à `rageRange` pixels.
+
 ### Un objet
 
 C'est pareil, avec `"kind": "item"` et un effet :

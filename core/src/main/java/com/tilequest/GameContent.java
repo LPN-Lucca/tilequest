@@ -3,6 +3,7 @@ package com.tilequest;
 import com.tilequest.data.ContentException;
 import com.tilequest.data.EntityConfig;
 import com.tilequest.data.EntityFactory;
+import com.tilequest.entity.Boss;
 import com.tilequest.entity.Hero;
 import com.tilequest.entity.Item;
 import com.tilequest.entity.Monster;
@@ -27,6 +28,7 @@ public class GameContent {
     public static void registerAll(EntityFactory factory) {
         factory.register("hero", GameContent::createHero);
         factory.register("monster", GameContent::createMonster);
+        factory.register("boss", GameContent::createBoss);
         factory.register("npc", GameContent::createNpc);
         factory.register("item", GameContent::createItem);
         factory.register("portal", GameContent::createPortal);
@@ -51,6 +53,18 @@ public class GameContent {
         monster.setRecoil(config.getInt("recoil"));
         monster.setPoints(config.getInt("points"));
         return monster;
+    }
+
+    /** Crée le boss : un monstre avec en plus les valeurs de sa rage. */
+    private static Boss createBoss(EntityConfig config, float x, float y) {
+        Boss boss = new Boss(config.getType(), config.getString("sprite"), x, y,
+            config.getFloat("width"), config.getFloat("height"),
+            config.getInt("hp"), config.getFloat("speed"), createMove(config), config.getInt("damage"));
+        boss.setRecoil(config.getInt("recoil"));
+        boss.setPoints(config.getInt("points"));
+        boss.setRage(config.getInt("rageHp"), config.getString("rageSprite"), config.getFloat("rageSpeed"),
+            new ChaseMove(config.getFloat("rageRange")));
+        return boss;
     }
 
     /** Crée un personnage : ses répliques sont séparées par | dans la valeur "lines". */

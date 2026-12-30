@@ -4,7 +4,7 @@
     "sprite": "sprites/hero.png",
     "width": 12,
     "height": 12,
-    "hp": 6,
+    "hp": 10,
     "speed": 80,
     "attackDamage": 1,
     "attackRange": 14,
@@ -92,17 +92,21 @@
     "range": 120
   },
   "boss": {
-    "kind": "monster",
+    "kind": "boss",
     "sprite": "sprites/boss.png",
     "width": 12,
     "height": 12,
-    "hp": 10,
+    "hp": 8,
     "speed": 55,
     "damage": 2,
     "recoil": 0,
     "points": 200,
     "move": "guard",
-    "range": 70
+    "range": 70,
+    "rageHp": 4,
+    "rageSprite": "sprites/boss_rage.png",
+    "rageSpeed": 65,
+    "rageRange": 200
   },
   "villager": {
     "kind": "npc",
