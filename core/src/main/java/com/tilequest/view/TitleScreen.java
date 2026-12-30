@@ -13,5 +13,7 @@ public class TitleScreen extends MenuScreen {
         drawCentered("TileQuest", 260, 4);
         drawCentered("Appuie sur Entrée pour jouer", 140, 1);
         drawCentered("Déplacement : flèches ou ZQSD", 100, 1);
+        drawCentered("Frapper : Espace", 70, 1);
+        drawCentered("Parler : E", 40, 1);
     }
 }

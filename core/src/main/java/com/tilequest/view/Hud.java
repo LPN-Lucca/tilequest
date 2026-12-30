@@ -10,7 +10,7 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.tilequest.entity.Hero;
 import com.tilequest.world.World;
 
-/** Affiche la vie du héros et le score par-dessus la carte. */
+/** Affiche la vie du héros, le score et les dialogues par-dessus la carte. */
 public class Hud {
 
     // Taille de l'affichage, en pixels (la fenêtre est agrandie)
@@ -39,6 +39,7 @@ public class Hud {
     private final BitmapFont font = new BitmapFont();
     private final Texture heartTexture = new Texture("sprites/hearts.png");
     private final TextureRegion[] hearts = TextureRegion.split(heartTexture, FRAME_SIZE, FRAME_SIZE)[0];
+    private final DialogBox dialogBox = new DialogBox();
 
     /** Crée l'affichage d'une partie. */
     public Hud(World world) {
@@ -47,7 +48,7 @@ public class Hud {
         font.getRegion().getTexture().setFilter(TextureFilter.Nearest, TextureFilter.Nearest);
     }
 
-    /** Dessine les cœurs en haut à gauche et le score en haut à droite. */
+    /** Dessine les cœurs en haut à gauche, le score en haut à droite et le dialogue en bas. */
     public void render() {
         viewport.apply();
         batch.setProjectionMatrix(viewport.getCamera().combined);
@@ -55,6 +56,7 @@ public class Hud {
         drawHearts(world.getHero());
         font.draw(batch, "Score : " + world.getScore(), MARGIN, VIEW_HEIGHT - 2 * MARGIN,
             VIEW_WIDTH - 2 * MARGIN, Align.right, false);
+        dialogBox.draw(batch, world.getMap().getEntities());
         batch.end();
     }
 
@@ -92,5 +94,6 @@ public class Hud {
         batch.dispose();
         font.dispose();
         heartTexture.dispose();
+        dialogBox.dispose();
     }
 }
