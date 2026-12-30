@@ -2,11 +2,9 @@ package com.tilequest.view;
 
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.graphics.OrthographicCamera;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import com.badlogic.gdx.math.MathUtils;
-import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
@@ -15,9 +13,6 @@ import com.tilequest.entity.Entity;
 import com.tilequest.world.GameListener;
 import com.tilequest.world.GameMap;
 import com.tilequest.world.World;
-
-import java.util.HashMap;
-import java.util.Map;
 
 /**
  * L'écran de jeu : dessine la carte et les entités.
@@ -29,9 +24,6 @@ public class GameScreen extends ScreenAdapter implements GameListener {
     private static final float VIEW_WIDTH = 320;
     private static final float VIEW_HEIGHT = 180;
 
-    // Taille d'une image dans les planches de sprites
-    private static final int FRAME_SIZE = 16;
-
     // Modèle
     private final World world;
     private final MapLoader mapLoader;
@@ -41,7 +33,7 @@ public class GameScreen extends ScreenAdapter implements GameListener {
     private final FitViewport viewport = new FitViewport(VIEW_WIDTH, VIEW_HEIGHT, camera);
     private final SpriteBatch batch = new SpriteBatch();
     private final OrthogonalTiledMapRenderer mapRenderer;
-    private final Map<String, Texture> textures = new HashMap<>();
+    private final EntityRenderer entityRenderer = new EntityRenderer();
     private final Hud hud;
 
     /** Crée l'écran de jeu pour une partie. */
@@ -71,11 +63,12 @@ public class GameScreen extends ScreenAdapter implements GameListener {
 
         // Entités, puis le héros par-dessus
         batch.setProjectionMatrix(camera.combined);
+        entityRenderer.update(delta);
         batch.begin();
         for (Entity entity : world.getMap().getEntities()) {
-            drawEntity(entity);
+            entityRenderer.draw(batch, entity);
         }
-        drawEntity(world.getHero());
+        entityRenderer.draw(batch, world.getHero());
         batch.end();
 
         // Vie et score, par-dessus tout le reste
@@ -100,21 +93,6 @@ public class GameScreen extends ScreenAdapter implements GameListener {
         return MathUtils.clamp(heroPosition, viewSize / 2, mapSize - viewSize / 2);
     }
 
-    /** Dessine la première image du sprite, centrée sur la largeur de l'entité et posée en bas. */
-    private void drawEntity(Entity entity) {
-        if (entity.getSprite() == null) {
-            return;
-        }
-        Texture texture = textures.get(entity.getSprite());
-        if (texture == null) {
-            texture = new Texture(entity.getSprite());
-            textures.put(entity.getSprite(), texture);
-        }
-        Rectangle bounds = entity.getBounds();
-        float x = bounds.x + (bounds.width - FRAME_SIZE) / 2;
-        batch.draw(texture, x, bounds.y, 0, 0, FRAME_SIZE, FRAME_SIZE);
-    }
-
     @Override
     public void resize(int width, int height) {
         viewport.update(width, height);
@@ -126,8 +104,6 @@ public class GameScreen extends ScreenAdapter implements GameListener {
         batch.dispose();
         mapRenderer.dispose();
         hud.dispose();
-        for (Texture texture : textures.values()) {
-            texture.dispose();
-        }
+        entityRenderer.dispose();
     }
 }

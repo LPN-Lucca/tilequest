@@ -1,0 +1,95 @@
+package com.tilequest.view;
+
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.math.Rectangle;
+import com.tilequest.entity.Creature;
+import com.tilequest.entity.Entity;
+import com.tilequest.entity.Hero;
+import com.tilequest.world.Direction;
+
+/** Dessine les entités : marche, coup du héros et clignotement quand il est blessé. */
+public class EntityRenderer {
+
+    // Taille d'une image dans les planches de sprites
+    private static final int FRAME_SIZE = 16;
+
+    // Animation de marche : 4 images, l'une sous l'autre
+    private static final int WALK_FRAMES = 4;
+    private static final float FRAME_DURATION = 0.15f;
+
+    // Ligne de l'image où le héros frappe
+    private static final int ATTACK_ROW = 4;
+
+    // Durée entre deux clignotements du héros blessé, en secondes
+    private static final float BLINK_DURATION = 0.1f;
+
+    private final SpriteCache sprites = new SpriteCache();
+
+    // Temps écoulé depuis le début, en secondes
+    private float time;
+
+    /** Fait avancer les animations. */
+    public void update(float delta) {
+        time += delta;
+    }
+
+    /** Dessine l'entité, centrée sur sa largeur et posée en bas. */
+    public void draw(SpriteBatch batch, Entity entity) {
+        if (entity.getSprite() == null) {
+            return;
+        }
+
+        // Un objet ou un personnage immobile garde la première image
+        int column = 0;
+        int row = 0;
+        if (entity instanceof Creature) {
+            Creature creature = (Creature) entity;
+            column = chooseColumn(creature.getFacing());
+            row = chooseRow(creature.isMoving(), time);
+        }
+
+        if (entity instanceof Hero) {
+            Hero hero = (Hero) entity;
+            if (isHidden(hero.isInvincible(), time)) {
+                return;
+            }
+            if (hero.isAttacking()) {
+                row = ATTACK_ROW;
+            }
+        }
+
+        Rectangle bounds = entity.getBounds();
+        float x = bounds.x + (bounds.width - FRAME_SIZE) / 2;
+        batch.draw(sprites.get(entity.getSprite()), x, bounds.y,
+            column * FRAME_SIZE, row * FRAME_SIZE, FRAME_SIZE, FRAME_SIZE);
+    }
+
+    /** Renvoie la colonne de la planche pour une direction : bas, haut, gauche, droite. */
+    static int chooseColumn(Direction facing) {
+        switch (facing) {
+            case UP:
+                return 1;
+            case LEFT:
+                return 2;
+            case RIGHT:
+                return 3;
+            default:
+                return 0;
+        }
+    }
+
+    /** Renvoie la ligne de la planche : la première à l'arrêt, sinon elle change avec le temps. */
+    static int chooseRow(boolean moving, float time) {
+        return moving ? (int) (time / FRAME_DURATION) % WALK_FRAMES : 0;
+    }
+
+    /** Indique si le héros est caché pour clignoter : une fois sur deux tant qu'il est intouchable. */
+    static boolean isHidden(boolean invincible, float time) {
+        return invincible && (int) (time / BLINK_DURATION) % 2 == 1;
+    }
+
+    /** Libère les images. */
+    public void dispose() {
+        sprites.dispose();
+    }
+}
