@@ -6,6 +6,7 @@ import com.tilequest.data.EntityFactory;
 import com.tilequest.entity.Boss;
 import com.tilequest.entity.Hero;
 import com.tilequest.entity.Item;
+import com.tilequest.entity.Jar;
 import com.tilequest.entity.Monster;
 import com.tilequest.entity.Npc;
 import com.tilequest.entity.Portal;
@@ -32,6 +33,7 @@ public class GameContent {
         factory.register("npc", GameContent::createNpc);
         factory.register("item", GameContent::createItem);
         factory.register("portal", GameContent::createPortal);
+        factory.register("jar", GameContent::createJar);
     }
 
     /** Crée le héros avec ses valeurs de déplacement et de combat. */
@@ -88,6 +90,13 @@ public class GameContent {
         return new Portal(config.getType(), config.getString("sprite", null), x, y,
             config.getFloat("width"), config.getFloat("height"),
             config.getString("map"), config.getString("spawn"));
+    }
+
+    /** Crée un vase, avec l'image et la durée de ses morceaux. */
+    private static Jar createJar(EntityConfig config, float x, float y) {
+        return new Jar(config.getType(), config.getString("sprite"), x, y,
+            config.getFloat("width"), config.getFloat("height"),
+            config.getString("brokenSprite"), config.getFloat("brokenTime"));
     }
 
     /** Crée l'effet demandé par la valeur "effect". */

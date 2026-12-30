@@ -38,6 +38,11 @@ public abstract class Entity {
     public void onAttacked(int amount, World world) {
     }
 
+    /** Indique si l'entité bloque le passage. Non par défaut. */
+    public boolean isSolid() {
+        return false;
+    }
+
     /** Place le coin bas-gauche de l'entité en (x, y). */
     public void setPosition(float x, float y) {
         bounds.setPosition(x, y);

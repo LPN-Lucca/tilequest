@@ -117,8 +117,13 @@ public class World {
         return status;
     }
 
-    /** Indique si une zone de la carte courante est bloquée. */
+    /** Indique si une zone de la carte courante est bloquée, par une tuile ou par une entité solide. */
     public boolean isSolid(Rectangle area) {
+        for (Entity entity : map.getEntities()) {
+            if (entity.isSolid() && entity.getBounds().overlaps(area)) {
+                return true;
+            }
+        }
         return map.isSolid(area);
     }
 
