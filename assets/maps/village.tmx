@@ -91,7 +91,7 @@
   </object>
   <object id="9" type="portal" x="464" y="144" width="16" height="32">
    <properties>
-    <property name="map" value="test"/>
+    <property name="map" value="forest"/>
     <property name="spawn" value="from_village"/>
    </properties>
   </object>
