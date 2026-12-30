@@ -20,6 +20,9 @@ public class Item extends Entity {
     /** Applique l'effet, puis l'objet disparaît de la carte. */
     @Override
     public void onTouchHero(World world) {
+        if (!effect.canApply(world)) {
+            return;
+        }
         effect.apply(world);
         remove();
     }

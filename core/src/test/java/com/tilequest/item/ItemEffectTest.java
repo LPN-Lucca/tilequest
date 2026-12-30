@@ -1,7 +1,11 @@
 package com.tilequest.item;
 
+import com.tilequest.entity.Boss;
 import com.tilequest.entity.Hero;
+import com.tilequest.entity.Item;
+import com.tilequest.move.ChaseMove;
 import com.tilequest.world.GameMap;
+import com.tilequest.world.GameStatus;
 import com.tilequest.world.World;
 import org.junit.Before;
 import org.junit.Test;
@@ -11,13 +15,14 @@ import static org.junit.Assert.assertEquals;
 /** Tests des effets des objets. */
 public class ItemEffectTest {
 
+    private GameMap map;
     private Hero hero;
     private World world;
 
     /** Héros de 6 points de vie sur une carte vide. */
     @Before
     public void setUp() {
-        GameMap map = new GameMap("test", "Test", null, 10, 10, 16);
+        map = new GameMap("test", "Test", null, 10, 10, 16);
         map.addSpawn("start", 50, 50);
         hero = new Hero("hero", null, 0, 0, 12, 12, 6, 100);
         world = new World(hero);
@@ -43,6 +48,29 @@ public class ItemEffectTest {
         new CoinEffect(10).apply(world);
         new CoinEffect(10).apply(world);
         assertEquals(20, world.getScore());
+    }
+
+    @Test
+    public void treasureWinsTheGame() {
+        map.addEntity(new Item("treasure", null, 55, 55, 14, 12, new VictoryEffect()));
+        world.update(0.1f);
+        assertEquals(GameStatus.WON, world.getStatus());
+    }
+
+    @Test
+    public void treasureStaysClosedWhileTheBossIsAlive() {
+        Boss boss = new Boss("boss", null, 120, 120, 12, 12, 1, 50, new ChaseMove(1), 2);
+        map.addEntity(boss);
+        map.addEntity(new Item("treasure", null, 55, 55, 14, 12, new VictoryEffect()));
+        world.update(0.1f);
+        assertEquals(GameStatus.PLAYING, world.getStatus());
+        assertEquals(2, map.getEntities().size());
+
+        // Le boss meurt : le trésor s'ouvre
+        boss.onAttacked(1, world);
+        world.update(0.1f);
+        world.update(0.1f);
+        assertEquals(GameStatus.WON, world.getStatus());
     }
 
     @Test(expected = IllegalArgumentException.class)

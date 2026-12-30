@@ -67,7 +67,7 @@
  <objectgroup id="4" name="entities">
   <object id="3" type="villager" x="258" y="142">
    <properties>
-    <property name="lines" value="Bienvenue au village !|Un trésor est caché au fond du donjon.|Prends le chemin de l'est pour partir."/>
+    <property name="lines" value="Bienvenue au village !|Un trésor est caché au fond du donjon.|Bats le boss pour pouvoir le prendre.|Prends le chemin de l'est pour partir."/>
    </properties>
    <point/>
   </object>

@@ -13,6 +13,7 @@ import com.tilequest.entity.Portal;
 import com.tilequest.item.CoinEffect;
 import com.tilequest.item.HealEffect;
 import com.tilequest.item.ItemEffect;
+import com.tilequest.item.VictoryEffect;
 import com.tilequest.move.ChaseMove;
 import com.tilequest.move.GuardMove;
 import com.tilequest.move.MoveStrategy;
@@ -107,6 +108,8 @@ public class GameContent {
                 return new HealEffect(config.getInt("amount"));
             case "coin":
                 return new CoinEffect(config.getInt("points"));
+            case "victory":
+                return new VictoryEffect();
             default:
                 throw new ContentException("L'effet " + effect + " du type " + config.getType() + " n'existe pas");
         }
