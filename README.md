@@ -5,6 +5,7 @@ Programmation et conception orientée objet (L3 Informatique).
 
 Le héros se promène sur des cartes reliées par des portails. Il ramasse des pièces pour
 augmenter son score et des potions pour se soigner, et croise des habitants et des monstres.
+Pour gagner, il doit battre le boss au fond du donjon, puis prendre le trésor.
 
 Le but du projet est surtout le moteur : **les cartes, les monstres et les objets s'ajoutent
 avec Tiled et le fichier `entities.json`, sans modifier le code Java.**
@@ -127,6 +128,15 @@ C'est pareil, avec `"kind": "item"` et un effet :
 | --- | --- | --- |
 | `coin` | Augmente le score | `points` |
 | `heal` | Rend de la vie | `amount` |
+| `victory` | Fait gagner la partie, une fois le boss de la carte battu | aucune |
+
+### Un vase
+
+Le type `jar` existe déjà : dans Tiled, poser un point dans le calque `entities` et écrire
+`jar` dans sa *Class*. Le vase bloque le passage jusqu'à ce que le héros le casse avec Espace.
+
+Pour en créer un autre, ajouter un type avec `"kind": "jar"`, l'image des morceaux
+(`brokenSprite`) et le temps pendant lequel ils restent au sol, en secondes (`brokenTime`).
 
 ## Organisation du code
 
