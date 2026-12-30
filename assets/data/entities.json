@@ -37,6 +37,19 @@
     "move": "chase",
     "range": 80
   },
+  "knight": {
+    "kind": "monster",
+    "sprite": "sprites/knight.png",
+    "width": 12,
+    "height": 12,
+    "hp": 4,
+    "speed": 50,
+    "damage": 2,
+    "recoil": 6,
+    "points": 40,
+    "move": "guard",
+    "range": 60
+  },
   "bat": {
     "kind": "monster",
     "sprite": "sprites/bat.png",

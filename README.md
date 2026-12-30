@@ -94,6 +94,7 @@ en pixels quand le héros le frappe (0 pour un monstre qui ne bouge pas). `point
 | --- | --- | --- |
 | `wander` | Se promène au hasard | `stepTime` (secondes) |
 | `chase` | Poursuit le héros | `range` (pixels) |
+| `guard` | Garde une zone : attaque si le héros y entre, puis revient à sa place | `range` (pixels) |
 | `patrol` | Fait des allers-retours | `direction` (`up`, `down`, `left`, `right`) et `distance` (pixels) |
 
 Une propriété ajoutée sur l'objet dans Tiled remplace la valeur du JSON pour cet objet

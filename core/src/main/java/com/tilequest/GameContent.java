@@ -12,6 +12,7 @@ import com.tilequest.item.CoinEffect;
 import com.tilequest.item.HealEffect;
 import com.tilequest.item.ItemEffect;
 import com.tilequest.move.ChaseMove;
+import com.tilequest.move.GuardMove;
 import com.tilequest.move.MoveStrategy;
 import com.tilequest.move.PatrolMove;
 import com.tilequest.move.WanderMove;
@@ -93,6 +94,8 @@ public class GameContent {
                 return new WanderMove(config.getFloat("stepTime"));
             case "chase":
                 return new ChaseMove(config.getFloat("range"));
+            case "guard":
+                return new GuardMove(config.getFloat("range"));
             case "patrol":
                 return new PatrolMove(readDirection(config), config.getFloat("distance"));
             default:

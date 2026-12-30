@@ -54,6 +54,33 @@ public class MoveStrategyTest {
     }
 
     @Test
+    public void guardAttacksHeroInItsZone() {
+        Monster monster = addMonster(60, 50, new GuardMove(45));
+        world.update(0.1f);
+        assertEquals(65, monster.getBounds().x, DELTA);
+    }
+
+    @Test
+    public void guardIgnoresHeroOutOfItsZone() {
+        Monster monster = addMonster(50, 50, new GuardMove(45));
+        world.update(0.1f);
+        assertFalse(monster.isMoving());
+    }
+
+    @Test
+    public void guardGoesBackToItsPost() {
+        Monster monster = addMonster(60, 50, new GuardMove(45));
+        updateTimes(4);
+        assertEquals(80, monster.getBounds().x, DELTA);
+
+        // Le héros sort de la zone
+        world.getHero().setPosition(100, 140);
+        updateTimes(6);
+        assertEquals(60, monster.getBounds().x, DELTA);
+        assertFalse(monster.isMoving());
+    }
+
+    @Test
     public void patrolTurnsBackAtTheEnd() {
         Monster monster = addMonster(50, 100, new PatrolMove(Direction.RIGHT, 20));
         updateTimes(4);
