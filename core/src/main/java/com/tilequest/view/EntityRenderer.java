@@ -1,10 +1,12 @@
 package com.tilequest.view;
 
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Rectangle;
 import com.tilequest.entity.Creature;
 import com.tilequest.entity.Entity;
 import com.tilequest.entity.Hero;
+import com.tilequest.entity.Npc;
 import com.tilequest.world.Direction;
 
 /** Dessine les entités : marche, coup du héros et clignotement quand il est blessé. */
@@ -22,6 +24,9 @@ public class EntityRenderer {
 
     // Durée entre deux clignotements du héros blessé, en secondes
     private static final float BLINK_DURATION = 0.1f;
+
+    // Bulle au-dessus des personnages à qui on peut parler
+    private static final String BUBBLE_SPRITE = "sprites/talk.png";
 
     private final SpriteCache sprites = new SpriteCache();
 
@@ -62,6 +67,16 @@ public class EntityRenderer {
         float x = bounds.x + (bounds.width - FRAME_SIZE) / 2;
         batch.draw(sprites.get(entity.getSprite()), x, bounds.y,
             column * FRAME_SIZE, row * FRAME_SIZE, FRAME_SIZE, FRAME_SIZE);
+
+        if (hasBubble(entity)) {
+            Texture bubble = sprites.get(BUBBLE_SPRITE);
+            batch.draw(bubble, bounds.x + (bounds.width - bubble.getWidth()) / 2, bounds.y + FRAME_SIZE);
+        }
+    }
+
+    /** Indique si l'entité a une bulle : un personnage qui n'est pas déjà en train de parler. */
+    static boolean hasBubble(Entity entity) {
+        return entity instanceof Npc && !((Npc) entity).isTalking();
     }
 
     /** Renvoie la colonne de la planche pour une direction : bas, haut, gauche, droite. */
