@@ -98,16 +98,8 @@ public class GameMap {
         return id;
     }
 
-    public String getName() {
-        return name;
-    }
-
     public String getMusic() {
         return music;
-    }
-
-    public int getTileSize() {
-        return tileSize;
     }
 
     /** Largeur de la carte en pixels. */

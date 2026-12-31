@@ -110,9 +110,10 @@ public class Monster extends Creature {
         }
     }
 
-    /** Recule dans la direction où le héros regarde. */
+    /** Recule à l'opposé du héros. */
     private void stepBack(World world) {
-        Direction direction = world.getHero().getFacing();
+        Vector2 heroCenter = world.getHero().getBounds().getCenter(new Vector2());
+        Direction direction = Direction.fromVector(bounds.getCenter(new Vector2()).sub(heroCenter));
         // Un pixel à la fois, pour s'arrêter juste contre les murs
         for (int i = 0; i < recoil; i++) {
             move(direction.getDx(), direction.getDy(), world);

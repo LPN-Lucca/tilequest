@@ -65,6 +65,17 @@ public class ProjectileTest {
     }
 
     @Test
+    public void monsterStepsBackAwayFromTheHero() {
+        Monster monster = addMonster(50, 70);
+        monster.setRecoil(10);
+        throwShuriken();
+        // Pendant le vol, le héros passe sous le monstre en regardant toujours vers le bas
+        hero.setPosition(50, 30);
+        updateTimes(10);
+        assertEquals(80, monster.getBounds().y, 0.01f);
+    }
+
+    @Test
     public void heroWaitsBeforeThrowingAgain() {
         throwShuriken();
         assertEquals(20, hero.getThrowWait(), 0.01f);

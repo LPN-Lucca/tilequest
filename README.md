@@ -15,7 +15,7 @@ Dépôt GitHub : https://github.com/LPN-Lucca/tilequest
 ## Équipe
 
 - Lucca Lepan
-- Elyess Khelifi
+- Elyass Khelifi
 - Ali Admessiev
 - Enass Kioua
 
@@ -67,6 +67,15 @@ Il faut Tiled 1.10 ou plus récent (https://www.mapeditor.org). Les cartes sont 
    personnages et les portails.
 5. Relier la carte : dans le calque `entities` du village, dessiner un rectangle avec la
    *Class* `portal` et deux propriétés, `map` = `forest` et `spawn` = `from_village`.
+6. Pour mettre une musique, ajouter à la carte la propriété `music`, par exemple
+   `sounds/forest.ogg`. Le fichier va dans `assets/sounds`. Sans cette propriété, la carte est
+   silencieuse.
+
+### Les images
+
+Une image est découpée en cases de 16 x 16 pixels. Pour un monstre, il faut 4 colonnes, une par
+direction (bas, haut, gauche, droite), et 4 lignes pour la marche. Pour un objet ou un
+personnage, seule la première case est dessinée.
 
 ### Un monstre
 
@@ -108,6 +117,25 @@ seulement : avec `speed` = `80`, ce slime va deux fois plus vite que les autres.
 C'est un monstre avec `"kind": "boss"` et quatre valeurs en plus. Quand il ne lui reste que
 `rageHp` points de vie, il devient enragé : il prend l'image `rageSprite` et la vitesse
 `rageSpeed`, et poursuit le héros jusqu'à `rageRange` pixels.
+
+### Un personnage
+
+C'est un type avec `"kind": "npc"` :
+
+```json
+"merchant": {
+  "kind": "npc",
+  "sprite": "sprites/villager.png",
+  "width": 12,
+  "height": 12,
+  "talkRange": 24,
+  "lines": "Bonjour !|Bienvenue dans ma boutique."
+}
+```
+
+`talkRange` est la distance en pixels à laquelle le héros peut lui parler. `lines` contient ses
+répliques, séparées par `|`. Avec une propriété `lines` sur l'objet dans Tiled, chaque personnage
+peut dire autre chose.
 
 ### Un objet
 

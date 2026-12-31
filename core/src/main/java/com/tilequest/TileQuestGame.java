@@ -24,6 +24,10 @@ public class TileQuestGame extends Game {
     // Durée maximale d'une image, en secondes
     private static final float MAX_DELTA = 0.05f;
 
+    // Carte et point d'apparition au début de la partie
+    private static final String START_MAP = "village";
+    private static final String START_SPAWN = "start";
+
     private EntityFactory factory;
     private MapLoader mapLoader;
     private SoundPlayer soundPlayer;
@@ -45,7 +49,7 @@ public class TileQuestGame extends Game {
         // Cartes relues à chaque partie : les monstres et les objets reviennent
         mapLoader.dispose();
         mapLoader = new MapLoader(factory);
-        GameMap map = mapLoader.load("village");
+        GameMap map = mapLoader.load(START_MAP);
 
         // La position du héros est donnée ensuite par la carte
         Hero hero = (Hero) factory.create("hero", 0, 0, Map.of());
@@ -53,7 +57,7 @@ public class TileQuestGame extends Game {
         world = new World(hero);
         // Avant d'entrer sur la carte, pour lancer sa musique
         world.addListener(soundPlayer);
-        world.enterMap(map, "start");
+        world.enterMap(map, START_SPAWN);
         input = new InputController(hero);
         changeScreen(new GameScreen(world, mapLoader));
     }
